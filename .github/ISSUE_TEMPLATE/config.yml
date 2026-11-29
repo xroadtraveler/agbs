@@ -1,0 +1,11 @@
+# Controls the behavior of the GitHub issue chooser.
+# Disables blank issues so contributors use a template.
+blank_issues_enabled: false
+
+contact_links:
+  - name: Security vulnerability
+    url: https://github.com/xroadtraveler/agbs/security/advisories/new
+    about: Report a security vulnerability privately. See SECURITY.md.
+  - name: Discussion (general questions, usage)
+    url: https://github.com/xroadtraveler/agbs/discussions
+    about: For usage questions, protocol discussions, and feedback that isn't a bug or spec clarification request.
