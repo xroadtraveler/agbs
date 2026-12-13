@@ -3,7 +3,7 @@
 AGBS is an open governance protocol for AI assistant behavior. It specifies normative requirements for how AI assistants should behave across session boundaries, how their outputs should be structured for auditability, and how governance-relevant state (decisions, attestations, supersessions) persists as hash-verified artifacts called **pitons**. Two overlays compose on top: UKOS for personal / consumer contexts, EKOS for enterprise contexts.
 
 **License:** Apache 2.0
-**Status:** Pre-release (first stable release: v1.0.0)
+**Status:** v1.0.0 stable (first released 2026-12-13)
 **Spec:** [`agbs.md`](agbs.md) · [`ukos.md`](ukos.md) · [`ekos.md`](ekos.md) | **Stability:** [`VERSIONING.md`](VERSIONING.md) | **Changelog:** [`CHANGELOG.md`](CHANGELOG.md)
 
 ## What is AGBS?
@@ -40,14 +40,18 @@ agbs.md                            Stable mirror of current AGBS canonical
 ukos.md                            Stable mirror of current UKOS canonical
 ekos.md                            Stable mirror of current EKOS canonical
 spec/                              Authoritative canonical artifacts (pitons)
-  agbs/                              AGBS current head + manifest + supersession chain
-  ukos/                              UKOS current head + manifest + supersession chain
-  ekos/                              EKOS current head + manifest + supersession chain
+  agbs/                              AGBS current head + manifest + superseded chain
+  ukos/                              UKOS current head + manifest + superseded chain
+  ekos/                              EKOS current head + manifest + superseded chain
 rolepacks/                         AGBS-conformant role definitions for AI agents
-  coding/                            Coding RolePack
-  code-critique/                     Code Critique RolePack
-docs/                              Companion documents (glossary, engineering philosophy)
-.github/                           Issue and PR templates, funding configuration
+                                   12 reference RolePacks across foundation,
+                                   persistence, conformance, coding, and safety
+                                   families. See rolepacks/README.md for the
+                                   catalog and rolepacks/DEPENDENCIES.md for the
+                                   AGBS-section-to-RolePack dependency map.
+docs/                              Companion documents. Currently:
+                                   mvm-engineering-philosophy at v1.0.0.
+.github/                           Issue and PR templates
 VERSIONING.md                      Public-facing stability policy
 CHANGELOG.md                       Release-level change history
 CONTRIBUTING.md                    How to propose changes
@@ -64,6 +68,7 @@ Each protocol's current canonical mint lives at the top of its `spec/<protocol>/
 2. If deploying for a personal or consumer context, read [`ukos.md`](ukos.md) next.
 3. If deploying for an enterprise context, read [`ekos.md`](ekos.md) next.
 4. For stability guarantees once v1.0.0 ships, read [`VERSIONING.md`](VERSIONING.md).
+5. If you want to try AGBS behavior in an AI session before reading the full spec, start with a RolePack from [`rolepacks/`](rolepacks/). The Coding RolePack is a good first touch; the Kernel RolePack is the always-active floor other packs stack on.
 
 ## Status
 
