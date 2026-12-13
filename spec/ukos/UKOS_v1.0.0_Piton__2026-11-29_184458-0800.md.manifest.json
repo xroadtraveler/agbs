@@ -1,0 +1,37 @@
+{
+  "schema": "AGBS.Canonization.Manifest",
+  "schema_version": "1.0",
+  "artifact": {
+    "filename": "UKOS__v1.0.0__Piton__2026-11-29_184458-0800.md",
+    "classification": "Canonical Persistence Artifact (Piton)",
+    "protocol": "User Knowledge Overlay System (UKOS)",
+    "protocol_version": "v1.0.0",
+    "encoding": "UTF-8",
+    "newline": "LF",
+    "byte_count": 60201,
+    "line_count": 1804,
+    "sha256": "a2d1a219662612526dc90ee0fd8a325170cd97372b2ef0df4134421ed50f994f"
+  },
+  "canonization": {
+    "timestamp_local": "2026-11-29 18:44:58 GMT-0800",
+    "timestamp_utc": "2026-11-30T02:44:58Z",
+    "timezone": "America/Los_Angeles",
+    "utc_offset": "-0800"
+  },
+  "notes": [
+    "UKOS v1.0.0 version bump and release-track transition. Companion to the AGBS v1.0.0 Piton minted 2026-11-29 12:28:27 GMT-0800 (sha256:ff4fb412bff2860af882e522d473294530b2968c7d4591289e9925ce7bfe625d). Three normative title-block changes: (1) protocol_version v0.4.0 -> v1.0.0, (2) release_track Pre-Release / Development Series -> Stable, (3) manifest_pointer and canonical timestamp fields updated to this mint per \u00a74408.1 steps 1-2.",
+    "Three body-text version-string updates applied in parallel to describe current protocol state: (1) Scope & Privacy Notice line at ~L32 updated v0.4.0 -> v1.0.0 to reflect current spec scope; (2) Anchor Fields block UKOS Specification Version at ~L42 updated v0.4.0 -> v1.0.0 (this field is a current-state identifier used by SSP artifacts and tooling to pin the UKOS version in effect); (3) Appendix C.3 JSON-template Authority Domain master_filename example at ~L1778 updated v0.4.0 -> v1.0.0 (template example, not a worked-example walkthrough, so keeping it current-version-matched rather than historical).",
+    "Pre-mint hygiene: one non-functional single trailing space stripped from Appendix A Sensitivity Tier entry at approximate line 1413 (not a valid Markdown hard break, which requires two trailing spaces per AGBS \u00a74407.1 and \u00a74411.2 clause 1). Consistent with precedent established in the AGBS v1.0.0 mint and the v0.6.0 Piton 2026-11-28 EOF hygiene.",
+    "Normative content and cross-references to AGBS unchanged. UKOS \u00a79150 inherits AGBS \u00a79150 stability policy by reference; UKOS \u00a79160 conformance via AGBS \u00a78800 ATP; UKOS \u00a711000 cross-references AGBS \u00a711000. All Phase B.9 Appendix B fence hygiene preserved byte-exact from the 2026-11-29 08:24:44 GMT-0800 canonical."
+  ],
+  "supersedes": {
+    "filename": "UKOS__v0.4.0__Piton__2026-11-29_082444-0800.md",
+    "sha256": "48ec59452966db4efba974f91966b2663458687622657d3cd8705c3f0e1ea30c",
+    "relationship": "v1.0.0 version bump from v0.4.0 Piton (Phase B.9 head). Pre-release-to-stable transition for UKOS as part of the AGBS/UKOS/EKOS v1.0.0 release cycle. Four v0.4.0 -> v1.0.0 replacements: title-block protocol_version, Scope & Privacy Notice line, Anchor Fields block UKOS Specification Version, and Appendix C.3 JSON-template master_filename example. release_track flipped Pre-Release / Development Series -> Stable. All normative content and cross-references to AGBS unchanged."
+  },
+  "tooling": {
+    "minter": "mint_v100_ukos.py (Tier 2 AI-orchestrated deterministic runtime per AGBS \u00a74106; applies header-scoped title-block updates per AGBS \u00a74408.1.1 plus three body-scoped version-string edits before hashing)",
+    "hash_algorithm": "sha256",
+    "byte_source": "final emitted artifact bytes"
+  }
+}
