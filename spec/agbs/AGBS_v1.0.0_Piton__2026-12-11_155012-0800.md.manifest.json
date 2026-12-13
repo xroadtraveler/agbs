@@ -1,0 +1,41 @@
+{
+  "schema": "agbs.persistence.manifest",
+  "schema_version": "1.0.0",
+  "artifact": {
+    "filename": "AGBS_v1.0.0_Piton__2026-12-11_155012-0800.md",
+    "classification": "Canonical Persistence Artifact (Piton)",
+    "protocol": "AI Governance & Behavior Standards (AGBS)",
+    "protocol_version": "v1.0.0",
+    "encoding": "UTF-8",
+    "newline": "LF",
+    "byte_count": 354934,
+    "line_count": 7832,
+    "sha256": "sha256:eabb0af0e512212a1b2e89b5815a1244c48e2e0c35e4aedbf9f8f69ce4954d87"
+  },
+  "canonization": {
+    "timestamp_local": "2026-12-11 15:50:12 GMT-0800",
+    "timestamp_utc": "2026-12-11T23:50:12Z",
+    "timezone": "America/Los_Angeles",
+    "utc_offset": "-0800"
+  },
+  "tooling": {
+    "generator": "AGBS Tier 2 canonizer (AI-orchestrated Python runtime per \u00a74106; header-scoped title-block updates per \u00a74408.1.1)",
+    "mint_authority_provider": "OS clock + IANA zone lookup (TZ=America/Los_Angeles) via Python zoneinfo",
+    "pipeline_reference": "AGBS v1.0.0 \u00a74408.1 (steps 1-6); \u00a74409 timestamp alignment verified pre-emission",
+    "hash_algorithm": "sha256",
+    "byte_source": "final emitted artifact bytes"
+  },
+  "supersedes": {
+    "filename": "AGBS_v1.0.0_Piton__2026-12-11_142538-0800.md",
+    "sha256": "sha256:b8cfdf3e039e655b9549af36a08422b34fbab2971467d68886f487a11175f616",
+    "note": "Prior v1.0.0 mint (\u00a76410.4 Sub-Tier ID Scheme + \u00a76550 post-change validation bullet); this canonization adds MVRS and RolePack formalization in \u00a71350 and Appendix A per release-plan \u00a73.20."
+  },
+  "notes": [
+    "AGBS v1.0.0 Stable canonical mint carrying MVRS and RolePack formalization: (1) \u00a71350 Minimum Viable Means new sub-framing bullet 'Minimum Viable Rules Subset (MVRS)' inserted between MVCtx and MVSu bullets; (2) new Appendix A canonical terminology entry for Minimum Viable Rules Subset (MVRS) inserted between the MVCtx and MVSu entries, following the \u00a71350 bullet-order convention used elsewhere in the MVM family; (3) new Appendix A canonical terminology entry for RolePack inserted alphabetically between the Reconstruction/Rehydration/Restoration entry and the Session entry; (4) two new rows in \u00a7A.5 Glossary Cross-Reference table (Minimum Viable Rules Subset (MVRS) after Minimum Viable Means (MVM); RolePack after Project File Piton (PFP)).",
+    "MVRS distinct from MVCtx per operator direction: MVCtx governs context broadly (any document or information source sufficient to the operation, including chunking philosophy and reading strategies), MVRS specifically governs the rules an AI follows for a defined role. RolePack is the canonical implementation pattern for an MVRS packaged for distribution; AGBS maintains reference RolePacks at rolepacks/<pack>/ in the repository.",
+    "Normative content outside the title block and the four \u00a71350/Appendix A insertions is unchanged byte-exact from the prior v1.0.0 mint.",
+    "Pre-mint whitespace-hygiene pass (trailing-two-space Markdown hard-break discipline per \u00a74411.2 clause 1 on the three new content locations) deferred to a subsequent full-document hygiene sweep per release-plan \u00a73.x (to be added); \u00a74411.2 clause 1 non-conformance is cosmetic in rendered output for list-item context and does not affect \u00a74480.1 raw-hash canonical validity.",
+    "Header-scoped mutation per \u00a74408.1.1 applied to four title-block fields only: canonical_timestamp_local, canonical_timestamp_utc, utc_offset, manifest_pointer. protocol_version (v1.0.0), release_track (Stable), timezone (America/Los_Angeles), classification, protocol_name/acronym, original_author, steward preserved byte-exact.",
+    "\u00a74409 timestamp alignment verified pre-emission: filename offset suffix, canonical_timestamp_local, canonical_timestamp_utc, utc_offset in title block, and manifest canonization.timestamp_local/timestamp_utc/utc_offset all trace to the same latched MTE."
+  ]
+}
