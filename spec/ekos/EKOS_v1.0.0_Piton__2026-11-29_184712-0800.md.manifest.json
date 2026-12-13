@@ -1,0 +1,37 @@
+{
+  "schema": "AGBS.Canonization.Manifest",
+  "schema_version": "1.0",
+  "artifact": {
+    "filename": "EKOS__v1.0.0__Piton__2026-11-29_184712-0800.md",
+    "classification": "Canonical Persistence Artifact (Piton)",
+    "protocol": "Enterprise Knowledge Overlay System (EKOS)",
+    "protocol_version": "v1.0.0",
+    "encoding": "UTF-8",
+    "newline": "LF",
+    "byte_count": 56980,
+    "line_count": 1642,
+    "sha256": "7135bf53b9d8a7e4c6679f2250b96f5418decdfd7cc9897c07afaeba5c6fddb1"
+  },
+  "canonization": {
+    "timestamp_local": "2026-11-29 18:47:12 GMT-0800",
+    "timestamp_utc": "2026-11-30T02:47:12Z",
+    "timezone": "America/Los_Angeles",
+    "utc_offset": "-0800"
+  },
+  "notes": [
+    "EKOS v1.0.0 version bump and release-track transition. Companion to the AGBS v1.0.0 Piton minted 2026-11-29 12:28:27 GMT-0800 (sha256:ff4fb412bff2860af882e522d473294530b2968c7d4591289e9925ce7bfe625d) and the UKOS v1.0.0 Piton minted 2026-11-29 18:44:58 GMT-0800 (sha256:a2d1a219662612526dc90ee0fd8a325170cd97372b2ef0df4134421ed50f994f). Three normative title-block changes: (1) protocol_version v0.4.0 -> v1.0.0, (2) release_track Pre-Release / Development Series -> Stable, (3) manifest_pointer and canonical timestamp fields updated to this mint per \u00a74408.1 steps 1-2.",
+    "One body-text version-string update applied in parallel: Anchor Fields block EKOS Specification Version at ~L44 updated v0.4.0 -> v1.0.0 (this field is a current-state identifier used by SSP artifacts and tooling to pin the EKOS version in effect). Unlike the UKOS pass, EKOS has no version-stamped Scope line in its Scope & Use Notice and no v0.4.0-specific filename example in Appendix C.3 JSON templates, so no additional body-text edits apply.",
+    "Pre-mint hygiene: no stray trailing whitespace found in working draft; no stripping required (cleaner than the UKOS v0.4.0 head which carried one trailing space, and the AGBS v1.0.0 working head which carried three).",
+    "Normative content and cross-references to AGBS unchanged. EKOS \u00a79150 inherits AGBS \u00a79150 stability policy by reference; EKOS \u00a79160 conformance via AGBS \u00a78800 ATP; EKOS \u00a79220 deprecation lifecycle inherits AGBS \u00a79150 and VERSIONING.md; EKOS \u00a711000 cross-references AGBS \u00a711000. All Phase B.9 Appendix B fence hygiene (LEOS and LEKI Canonical Example blocks) preserved byte-exact from the 2026-11-29 08:27:36 GMT-0800 canonical."
+  ],
+  "supersedes": {
+    "filename": "EKOS__v0.4.0__Piton__2026-11-29_082736-0800.md",
+    "sha256": "ba6b6f70215f9afc88abef7004efd7a319d02dd9b6cdf514d34b54f10f1e52f8",
+    "relationship": "v1.0.0 version bump from v0.4.0 Piton (Phase B.9 head). Pre-release-to-stable transition for EKOS as part of the AGBS/UKOS/EKOS v1.0.0 release cycle. Two v0.4.0 -> v1.0.0 replacements: title-block protocol_version and Anchor Fields block EKOS Specification Version. release_track flipped Pre-Release / Development Series -> Stable. All normative content and cross-references to AGBS unchanged. EKOS Scope & Use Notice does not version-stamp (unlike UKOS), so no body-prose scope line update applies."
+  },
+  "tooling": {
+    "minter": "mint_v100_ekos.py (Tier 2 AI-orchestrated deterministic runtime per AGBS \u00a74106; applies header-scoped title-block updates per AGBS \u00a74408.1.1 plus one body-scoped version-string edit before hashing)",
+    "hash_algorithm": "sha256",
+    "byte_source": "final emitted artifact bytes"
+  }
+}
