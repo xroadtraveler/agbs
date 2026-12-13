@@ -1,6 +1,6 @@
 # RolePack: Code Critique
 
-**Document:** `AGBS_code-critique_rolepack_v1.0.0.md`
+**Document:** `AGBS-code-critique-rolepack-v1.0.0.md`
 **Source:** `AGBS_v1.0.0_Piton__2026-12-11_155012-0800.md` (sha256:eabb0af0e512212a1b2e89b5815a1244c48e2e0c35e4aedbf9f8f69ce4954d87), primarily Section 6000 with normative anchors from Sections 1000, 2000, and 4000.
 **License:** Apache 2.0
 **AGBS version:** v1.0.0 (Stable)
@@ -752,7 +752,5 @@ Rebased to AGBS v1.0.0 (2026-12-11_142538-0800, sha256:b8cfdf3e...). Correctness
 ### v0.1.0 — 2026-05-01
 
 Initial draft against AGBS v0.4.0.
-
-
 
 

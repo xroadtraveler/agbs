@@ -1,6 +1,6 @@
 # AGBS Coding RolePack
 
-**Document:** `AGBS-coding-rolepack_v1.0.0.md`
+**Document:** `AGBS-coding-rolepack-v1.0.0.md`
 **Source:** `AGBS_v1.0.0_Piton__2026-12-11_155012-0800.md` (sha256:eabb0af0e512212a1b2e89b5815a1244c48e2e0c35e4aedbf9f8f69ce4954d87), primarily Section 6000 with normative anchors from Sections 2000 and 4000.
 **Purpose:** Minimal subset of AGBS rules required for AI-assisted programming sessions. Load this instead of full AGBS when working on code-only tasks.
 **License:** Apache 2.0
