@@ -67,11 +67,17 @@ Each protocol's current canonical mint lives at the top of its `spec/<protocol>/
 
 ## Status
 
-- AGBS v0.6.0 ("Piton"): pre-release head, awaiting v1.0.0 cut.
-- UKOS v0.4.0: pre-release head.
-- EKOS v0.4.0: pre-release head.
+AGBS, UKOS, and EKOS are at **v1.0.0 stable**, first released 2026-12-13.
 
-Pre-release versions make no backward-compatibility promises between mints. v1.0.0 marks the first stable release, with the commitments in [`VERSIONING.md`](VERSIONING.md).
+| Protocol | Version | Canonical mint                              |
+| -------- | ------- | ------------------------------------------- |
+| AGBS     | v1.0.0  | `AGBS_v1.0.0_Piton__2026-12-11_155012-0800` |
+| UKOS     | v1.0.0  | `UKOS_v1.0.0_Piton__2026-11-29_184458-0800` |
+| EKOS     | v1.0.0  | `EKOS_v1.0.0_Piton__2026-11-29_184712-0800` |
+
+See [`VERSIONING.md`](VERSIONING.md) for the backward-compatibility commitments that apply across the v1.x line, [`CHANGELOG.md`](CHANGELOG.md) for release history, and each protocol's [`spec/<protocol>/<canonical>.md.manifest.json`](spec/) for the sha256 and supersession chain.
+
+Pre-release v0.x artifacts are archived and not supported post-v1.0.0.
 
 ## Related
 
