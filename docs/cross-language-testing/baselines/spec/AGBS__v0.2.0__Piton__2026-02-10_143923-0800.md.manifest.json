@@ -1,0 +1,19 @@
+{
+  "artifact_type": "Canonical Persistence Artifact (Piton)",
+  "protocol": "AGBS",
+  "protocol_version": "v0.2.0",
+  "mint_operation": "canonization",
+  "artifact_filename": "AGBS__v0.2.0__Piton__2026-02-10_143923-0800.md",
+  "timestamp_local": "2026-02-10 14:39:23 GMT-0800",
+  "timestamp_utc": "2026-02-10 22:39:23+0000",
+  "timezone_offset": "-0800",
+  "hash_algorithm": "SHA-256",
+  "sha256": "1ba7076bc20e155622ef3779df5fbe141c4239e85e72af99c62139f934032e4a",
+  "byte_count": 92582,
+  "format_invariants": {
+    "encoding": "UTF-8 (no BOM)",
+    "newline": "LF"
+  },
+  "verification_authority": "Raw hash + byte count supremacy per PAP",
+  "status": "canonical"
+}
