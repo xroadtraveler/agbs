@@ -49,8 +49,10 @@ rolepacks/                         AGBS-conformant role definitions for AI agent
                                    families. See rolepacks/README.md for the
                                    catalog and rolepacks/DEPENDENCIES.md for the
                                    AGBS-section-to-RolePack dependency map.
-docs/                              Companion documents. Currently:
-                                   mvm-engineering-philosophy at v1.0.0.
+docs/                              Companion documents organized into topic
+                                   subdirs (philosophy/, cross-language-testing/,
+                                   summaries/, reference/). See docs/README.md
+                                   for the catalog.
 .github/                           Issue and PR templates
 VERSIONING.md                      Public-facing stability policy
 CHANGELOG.md                       Release-level change history
