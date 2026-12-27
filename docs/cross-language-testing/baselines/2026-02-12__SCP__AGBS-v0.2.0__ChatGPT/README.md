@@ -26,7 +26,7 @@ The campaign's findings informed Section 6000 refinements that landed across AGB
 | `_Initial_Prompt.md`                                                | The per-language initializing prompt used in each isolated ChatGPT chat. Historical counterpart to §3 of the current blank template.                             |
 | `Meta-Analysis_Prompt.md`                                           | The meta-analysis prompt run against the collected outputs. Historical counterpart to §4 of the current blank template.                                          |
 | `../spec/AGBS__v0.2.0__Piton__2026-02-10_143923-0800.md`            | The exact AGBS v0.2.0 canonical piton these tests ran against.                                                                                                   |
-| `../spec/AGBS__v0.2.0__Piton__2026-02-10_143923-0800.manifest.json` | Paired PAP manifest.                                                                                                                                             |
+| `../spec/AGBS__v0.2.0__Piton__2026-02-10_143923-0800.md.manifest.json` | Paired PAP manifest.                                                                                                                                             |
 
 ## Relationship to Current Template
 
