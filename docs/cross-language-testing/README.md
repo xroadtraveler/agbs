@@ -1,6 +1,6 @@
 # AGBS Cross-Language Test Suite
 
-**README version:** v0.1.2
+**README version:** v0.1.3
 
 Templates and completed reports for cross-language testing of the AGBS Structured Comment Protocol (SCP) and Targeted Troubleshooting Path (TTP), as defined in AGBS Section 6000. Part of the AGBS repo `docs/` subtree, alongside `philosophy/`, `summaries/`, and `reference/`.
 
@@ -27,6 +27,9 @@ docs/cross-language-testing/
 ├── README.md                    (this document)
 ├── CHANGELOG.md                 (directory-level change history)
 ├── templates/                   (blank test suite templates and per-template CHANGELOGs)
+│   └── archive/                 (superseded template versions, grouped by suite)
+│       ├── SCP/
+│       └── TTP/
 ├── baselines/                   (pre-current-template historical test runs and their spec snapshots)
 ├── completed/                   (filled-in test reports, grouped by suite)
 │   ├── SCP/
@@ -38,17 +41,19 @@ docs/cross-language-testing/
 
 ## What's in This Directory (Files)
 
-| Path                                                        | Purpose                                                                                                                               |
-| ----------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------- |
-| `README.md`                                                 | This document. Version tracked in `CHANGELOG.md`.                                                                                     |
-| `CHANGELOG.md`                                              | Directory-level change history. Tracks README versions, structural moves, CHANGELOG splits, and cross-cutting Planned Future Changes. |
-| `templates/AGBS_SCP_Cross-Language_Test_Suite__v<x.y.z>.md` | Blank SCP test suite template. Keep the latest version here.                                                                          |
-| `templates/AGBS_TTP_Cross-Language_Test_Suite__v<x.y.z>.md` | Blank TTP test suite template. Keep the latest version here.                                                                          |
-| `templates/CHANGELOG_SCP.md`                                | SCP template version history and SCP-specific Planned Future Changes.                                                                 |
-| `templates/CHANGELOG_TTP.md`                                | TTP template version history and TTP-specific Planned Future Changes.                                                                 |
-| `baselines/`                                                | Historical campaigns that pre-date the current template schema. Each has its own README explaining provenance.                        |
-| `completed/SCP/` and `completed/TTP/`                       | Filled-in test reports, grouped by suite. See "Naming Convention" below.                                                              |
-| `analysis/`                                                 | Cross-run comparison write-ups and meta-analyses spanning multiple completed runs.                                                    |
+| Path | Purpose |
+| ----- | ----- |
+| `README.md` | This document. Version tracked in `CHANGELOG.md`. |
+| `CHANGELOG.md` | Directory-level change history. Tracks README versions, structural moves, CHANGELOG splits, and cross-cutting Planned Future Changes. |
+| `templates/AGBS_SCP_Cross-Language_Test_Suite__v<x.y.z>.md` | Blank SCP test suite template. Keep the latest version here. |
+| `templates/AGBS_TTP_Cross-Language_Test_Suite__v<x.y.z>.md` | Blank TTP test suite template. Keep the latest version here. |
+| `templates/CHANGELOG_SCP.md` | SCP template version history and SCP-specific Planned Future Changes. |
+| `templates/CHANGELOG_TTP.md` | TTP template version history and TTP-specific Planned Future Changes. |
+| `templates/archive/SCP/` | Superseded SCP template versions, kept for historical reference. Not for active use; always run tests against the latest version in `templates/`. |
+| `templates/archive/TTP/` | Superseded TTP template versions. Same convention as `templates/archive/SCP/`. |
+| `baselines/` | Historical campaigns that pre-date the current template schema. Each has its own README explaining provenance. |
+| `completed/SCP/` and `completed/TTP/` | Filled-in test reports, grouped by suite. See "Naming Convention" below. |
+| `analysis/` | Cross-run comparison write-ups and meta-analyses spanning multiple completed runs. |
 
 ---
 
