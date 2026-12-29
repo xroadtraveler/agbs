@@ -21,6 +21,29 @@ For template-specific version history, see:
 
 ## Version History
 
+### Directory event — 2026-12-28
+
+**Added `templates/archive/` subdirectory with suite-grouped subdirs (`archive/SCP/` and `archive/TTP/`) for superseded test suite template versions.**
+
+- Prior to this event, superseded template versions had no designated location in the repo; only the latest SCP and TTP template versions lived in `templates/`, with older versions sitting outside the repo entirely.
+- `templates/archive/SCP/` was seeded with the three superseded SCP template versions (v0.1.0, v0.1.1, v0.1.2). v0.1.0 and v0.1.1 were fresh adds from the author's working copy; v0.1.2 was moved from `templates/` to `templates/archive/SCP/` via `git mv` in the same commit.
+- `templates/archive/TTP/` was seeded with a `.gitkeep` only. No TTP template versions have been superseded yet; the directory exists so the suite-grouped layout is visible on GitHub from day one, matching the convention used in `completed/SCP/` and `completed/TTP/`.
+
+Rationale for the SCP / TTP split under `archive/`: the SCP and TTP templates have independent release cadences (they already have independent CHANGELOGs and independent `completed/` subdirs), so grouping their archives by suite keeps each template's history self-contained and matches the pattern established elsewhere in the directory. Collapsing the two into a single flat `archive/` would force the two version tracks into one interleaved stream, which was explicitly avoided when the CHANGELOGs were split on 2026-12-21.
+
+---
+
+### README — v0.1.3 — 2026-12-28
+
+Updated `README.md` to document the new `templates/archive/` subdirectory added in the same-day directory event below. Specific changes:
+
+- Bumped README version from v0.1.2 to v0.1.3.
+- "Subdirectory Layout" tree now shows `templates/archive/` with `SCP/` and `TTP/` subdirs, mirroring the suite-grouped layout already used in `completed/`.
+- File inventory table gained rows for `templates/archive/SCP/` and `templates/archive/TTP/` with a note that superseded versions live there and should not be used for active tests.
+- No changes to "How to Run a Test", "Naming Convention", "Per-Run README", "Contributing", "Change History", or "Related Resources"; archive content is reference-only and does not affect the test workflow.
+
+---
+
 ### README — v0.1.2 — 2026-12-26
 
 Updated `README.md` to reflect the move into `docs/cross-language-testing/` in the public AGBS repo. Specific changes:
