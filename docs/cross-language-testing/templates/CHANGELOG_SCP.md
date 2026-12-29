@@ -20,6 +20,14 @@ For the TTP test suite template, see `CHANGELOG_TTP.md`. For directory-level cha
 
 ## Version History
 
+### v0.1.3 — 2026-12-28
+
+- Stripped rule reiteration from §3 Per-Language Initializing Prompt. Items 3 through 7 of the old prompt (native carrier directive, hierarchical identifier form, ASCII discipline, PUA prohibition, fail-closed behavior) duplicated rules carried by the attached AGBS specification document. Including them in the prompt meant the AI was coached to comply, so clean outputs could not be distinguished from compliance driven by prompt reinforcement rather than by the specification's own clarity.
+- The revised §3 prompt carries only task framing, a pointer to the attached specification, output format, and the notes request. Items 1, 2, 8, 9 of the old prompt are preserved (renumbered 1, 2, 3, 4). The prompt also no longer hardcodes "Section 6000" as the rule home, so both full-AGBS and Coding RolePack cycles work with the same wording.
+- Added §2 Methodology Notes bullet documenting this choice, to prevent future operators from "fixing" the prompt by adding rule reiteration back in.
+- Noted FSDC and TTP explicitly in §3 item 2 (alongside SCP), since outputs from v0.1.2 testing showed Claude applying FSDC `[SCOPE]` blocks and the prompt should acknowledge the full §6000 surface, not just SCP markers.
+- Bumped document version from v0.1.2 to v0.1.3. No changes to language assignments, taxonomy, Section 4 or 4.1 meta-analysis prompts, per-language entry structure, or ToC.
+
 ### v0.1.2 — 2026-12-26
 
 - Added §4.1 Supplementary Meta-Analysis Prompt for AGBS-vs-RolePack comparison cycles. The prompt asks the meta-analysis chat to classify any divergence between full-AGBS and RolePack outputs as (a) content coverage, (b) context handling, or (c) rule interpretation, so that a context-handling artifact of the long canonical does not get misread as a §6000 content gap.
@@ -28,15 +36,11 @@ For the TTP test suite template, see `CHANGELOG_TTP.md`. For directory-level cha
 - Added new ToC entry for §4.1 under the existing §4 entry.
 - Added §1 step 7 pointing readers at the per-run README convention documented in the directory README, so operators contributing tests back know to include the per-run README alongside the filled template.
 
----
-
 ### v0.1.1 — 2026-12-21
 
 - Added full-depth Table of Contents entries for every language in Main, Extra, and Oddball tiers. Previous ToC stopped at section-level; new ToC nests through Suite → Section → Family → Language for direct navigation and to showcase coverage breadth at a glance. Language-level entries are unbold to keep structural hierarchy visually readable.
 - Reordered the Oddball section (both ToC and document body) alphabetically: APL, FORTH, G-code, PostScript. Previous order followed collection history (G-code first, then FORTH, PostScript, APL). Alphabetical makes room for future additions and simplifies locating a specific entry.
 - No changes to language assignments, taxonomy, prompts, or per-language entry structure.
-
----
 
 ### v0.1.0 — 2026-12-21
 
