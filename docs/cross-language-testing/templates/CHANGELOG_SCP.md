@@ -20,6 +20,11 @@ For the TTP test suite template, see `CHANGELOG_TTP.md`. For directory-level cha
 
 ## Version History
 
+### v0.1.4 — 2026-12-30
+
+- Rewrote §1 step 5 to separate two concerns: session isolation (mandatory) from chat retention (optional). Old step 5: "Preferably, delete chats between tests to prevent pattern-matching by AI model." New step 5: "Always start a new chat for each language test; do not reuse a prior language's chat. Optionally delete completed chats once you no longer need them for reference; keeping them around is fine, reusing them is not." Operators may have logistics reasons to keep chat history around; what they cannot do is run multiple languages in the same chat.
+- Bumped document version from v0.1.3 to v0.1.4. No changes to language assignments, taxonomy, Section 3 per-language prompt, Section 4 or 4.1 meta-analysis prompts, per-language entry structure, or ToC.
+
 ### v0.1.3 — 2026-12-28
 
 - Stripped rule reiteration from §3 Per-Language Initializing Prompt. Items 3 through 7 of the old prompt (native carrier directive, hierarchical identifier form, ASCII discipline, PUA prohibition, fail-closed behavior) duplicated rules carried by the attached AGBS specification document. Including them in the prompt meant the AI was coached to comply, so clean outputs could not be distinguished from compliance driven by prompt reinforcement rather than by the specification's own clarity.
