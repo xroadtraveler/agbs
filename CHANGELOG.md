@@ -38,6 +38,77 @@ _(nothing yet)_
 
 ---
 
+## [1.1.0] — 2026-12-30
+
+MINOR release of AGBS per §9320. Content changes concentrated in §6000 (Software Collaboration Protocols); other sections unchanged byte-exact from v1.0.0 except for title-block field updates per §4408.1.1 and a document-wide heading-nesting consistency pass by the steward.
+
+UKOS and EKOS remain at v1.0.0; both continue to attach to AGBS under the v1.x backward-compatibility commitments in [`VERSIONING.md`](VERSIONING.md).
+
+### AGBS v1.1.0
+
+Canonical mint: [`spec/agbs/AGBS_v1.1.0_Piton__2026-12-30_191752-0800.md`](spec/agbs/AGBS_v1.1.0_Piton__2026-12-30_191752-0800.md)
+Paired manifest: [`spec/agbs/AGBS_v1.1.0_Piton__2026-12-30_191752-0800.md.manifest.json`](spec/agbs/AGBS_v1.1.0_Piton__2026-12-30_191752-0800.md.manifest.json)
+sha256: `3267f595d861cc60fc893efcdcc278a9efa6bd8c8890d2fe73603929b0e2f63f`
+Supersedes: AGBS v1.0.0 (`eabb0af0e512212a1b2e89b5815a1244c48e2e0c35e4aedbf9f8f69ce4954d87`)
+Mirror: [`agbs.md`](agbs.md) (byte-identical copy at repo root)
+
+The v1.0.0 pair moves to [`spec/agbs/superseded/`](spec/agbs/superseded/).
+
+#### Added (§6000)
+
+- **§6410.2.2** — Lexically Restricted Marker Payloads. Approved restricted payload profile (equals-sign form) for host comment grammars that forbid consecutive hyphens (XML, XHTML, SGML family). Narrow scope; default payload applies elsewhere.
+- **§6410.7.2** — Separated Declaration and Implementation Intervals. Language-independent rule for Ada/SPARK spec/body, PL/SQL spec/body, ABAP definition/implementation, Delphi interface/implementation, Objective-C `.h`/`.m`, C/C++ header/translation-unit patterns.
+- **§6410.12.1** — Lexical Carrier Regions and Embedded Source. Per-region carrier consistency for multi-grammar artifacts (HTML with `<script>`/`<style>` islands, Vue SFCs, JSX regions, PL/pgSQL dollar-quoted executable bodies).
+- **§6410.14.6** — FSDC Ownership Across Separated Declaration and Implementation. Single-owner designation for FSDC contracts across declaration and implementation sites.
+- **§6410.10.2** through **§6410.10.6** — new canonical reference examples: parenthesis-heavy (Clojure), declarative (Kubernetes YAML), XML + mixed-language (Vue), separated declaration/implementation (PL/SQL package), framework hook + persistent I/O (PyQt6).
+
+#### Changed (§6000)
+
+- **§6410.2 / §6410.7** — closure discipline and END-marker placement clarified. Beacon delimitation semantics tightened for multi-beacon files. Proper-nesting rule made explicit.
+- **§6410.4 / §6410.5** — nested-local identifier allocation resolved at the strict immediate-parent-restart interpretation. Every new local scope restarts at `[001]`; identifier reuse across sibling scopes and across files is permitted and unambiguous under full TTP paths.
+- **§6410.6 / §6410.8** — scaffold minimum relaxed (trivial callable bodies are fully scaffolded by their method-tier markers alone); required language prologues (shebang, XML declaration, JOB card, source-format headers) preserved at mandated positions; no-synthesis rule for entry points and wrapper constructs.
+- **§6410.11 / §6410.12** — native carrier grammar and complete payload validity. Compound introducers, column-sensitive carriers, statement-form carriers (SAS) all addressed. Documentation strings, reader-discard forms, and executable no-ops explicitly forbidden as carrier substitutes.
+- **§6410.13** — ASCII marker discipline extended to cover the native carrier as well as the payload. No-ASCII-carrier fail-closed rule added. §2850 PUA prohibition locked cross-profile.
+- **§6410.14 family** — FSDC eligibility clarified (actual callable vs tier-name; framework-invoked callables as explicit criterion; no-callable-synthesis rule). Rich-variant triggers refined (heap allocation and transient stdout are not persistent storage; framework hooks require established invocation contract). Family-mixing prohibition promoted to its own anti-slop subsection. §6410.14.5 constructor-vs-factory boundary clarified; Rust `new`, Go `New*`, Lua `.new` explicitly named as factories excluded from the trivial-constructor exclusion.
+- **§6410.10.1** — Python canonical reference example repaired: trivial `__init__` carries no FSDC; qualifying methods carry simple `[SCOPE]` blocks; nested-local block inside the `[002]` loop correctly restarts at `[001]`.
+- **§6510 / §6540 / §6550** — TTP addressing rules strengthened. Full-path resolution required; zero or multiple matches fail closed. Multi-target operations explicit for separated declaration/implementation sites. Post-change validation rejects crossed intervals, unclosed scopes at beacon boundaries or EOF, duplicate full paths, and overlapping non-nested intervals.
+
+#### Fixed
+
+- §6410.14 FSDC example closure payload corrected from `[-----END 010-----]` to `[-----END [010]-----]`.
+- Missing `<a id="agbs-6410-5-1"></a>` anchor added before §6410.5.1.
+- Document-wide heading-nesting consistency pass (Scope / Rule / Rationale sub-blocks nested one level below their parent subsection).
+
+#### Not changed
+
+Sections §1000 through §5000, §7000 through §9000, §10000 through §12000, and Appendix A/B/C/D are byte-exact from v1.0.0 except for mechanical heading-nesting consistency fixes.
+
+### UKOS v1.0.0
+
+Unchanged. Continues to attach to AGBS v1.1.0 per overlay-attachment pattern. Manifest, mint, and mirror unchanged.
+
+### EKOS v1.0.0
+
+Unchanged. Continues to attach to AGBS v1.1.0 per overlay-attachment pattern. Manifest, mint, and mirror unchanged.
+
+### RolePacks
+
+No RolePack re-release bundled with this mint. The twelve v1.0.0 RolePacks remain compatible against AGBS v1.0.0 (now in `spec/agbs/superseded/`). RolePack regeneration against AGBS v1.1.0, with the §6000 revisions reflected in the Coding and Code-Critique packs in particular, is scheduled as a separate downstream release.
+
+### Companion documents
+
+No companion-document changes.
+
+### Deprecations
+
+None at v1.1.0.
+
+### Breaking changes
+
+None. v1.1.0 is a MINOR release per §9320 and preserves full backward compatibility with v1.0.0 per the v1.x commitments in [`VERSIONING.md`](VERSIONING.md).
+
+---
+
 ## [1.0.0] — 2026-12-13
 
 First stable release of the AGBS protocol suite. Establishes the baseline stability commitments in [`VERSIONING.md`](VERSIONING.md).

@@ -3,14 +3,14 @@
 [----- TITLEBLOCK-START -----]
 protocol_name: AI Governance & Behavior Standards
 protocol_acronym: AGBS
-protocol_version: v1.0.0
+protocol_version: v1.1.0
 release_track: Stable
 artifact_classification: Canonical Persistence Artifact (Piton)
-canonical_timestamp_local: 2026-12-11 15:50:12 GMT-0800
-canonical_timestamp_utc: 2026-12-11T23:50:12Z
+canonical_timestamp_local: 2026-12-30 19:17:52 GMT-0800
+canonical_timestamp_utc: 2026-12-31T03:17:52Z
 timezone: America/Los_Angeles
 utc_offset: -0800
-manifest_pointer: AGBS_v1.0.0_Piton__2026-12-11_155012-0800.md.manifest.json
+manifest_pointer: AGBS_v1.1.0_Piton__2026-12-30_191752-0800.md.manifest.json
 original_author: Travis Rillos
 steward: Travis Rillos
 [----- TITLEBLOCK-END -----]
@@ -3665,19 +3665,19 @@ SCP defines hierarchical comment tiers:
 | Method/Function | Callable units                   |
 | Local Blocks    | Fine-grained code regions        |
 
-Identifiers are numeric and hierarchical.
+Identifiers are numeric and hierarchical. Tier names describe the role a marker plays in SCP addressing, not a mandatory source construct. A "Subsystem/Class" tier MAY group related definitions without inventing an enclosing class; a "Method/Function" tier normally represents a callable but MAY represent a native equivalent in declarative, DSL, query, or markup artifacts per §[6410.1.1](#agbs-6410-1-1); a "Local Block" MAY attach directly to any appropriate higher-tier region when intervening tiers would not be meaningful. Tier choice at any level MUST NOT by itself imply callable status or FSDC qualification; FSDC applicability is governed by §[6410.14](#agbs-6410-14) and §[6410.14.5](#agbs-6410-14-5).
 
 ---
 
 <a id="agbs-6410-1-1"></a>
 
-### 6410.1.1 — Declarative and DSL Tier Interpretation (SHOULD)
+#### 6410.1.1 — Declarative and DSL Tier Interpretation (SHOULD)
 
-### Purpose
+##### Purpose
 
 This subsection clarifies how SCP tiers apply to declarative, configuration, and DSL-oriented formats that lack conventional function or method structure.  
 
-### Rules
+##### Rules
 
 1. In formats without conventional executable function or method constructs, SCP tiers MAY represent logical groupings such as:
    
@@ -3692,9 +3692,11 @@ This subsection clarifies how SCP tiers apply to declarative, configuration, and
 
 3. Artificial tier creation solely to satisfy tier expectations SHOULD be avoided.
 
-4. When fine-grained tiers are not meaningful, SCP usage MAY be limited to higher tiers (e.g., beacon and subsystem levels) without violating SCP compliance.
+4. When fine-grained tiers are not meaningful, SCP usage MAY be limited to higher tiers (for example, beacon and subsystem levels) without violating SCP compliance. A Local Block MAY attach directly to any higher-tier region when intervening Method/Function or Subsystem/Class tiers would not improve readability or addressability.
 
-### Rationale (Non-Normative)
+5. Tier choice does not by itself establish callable status. Native declarations, rules, scenarios, queries, operations, and other non-callable constructs MAY receive Method/Function-tier identifiers for addressing purposes without thereby qualifying for FSDC under §[6410.14](#agbs-6410-14).
+
+##### Rationale (Non-Normative)
 
 Cross-language testing shows that many formats (YAML, HCL, Gherkin, PLC languages, controller programs, etc.) lack natural function hierarchies. Allowing tiers to map to logical groupings preserves readability while maintaining deterministic SCP/TTP targeting.  
 
@@ -3702,13 +3704,13 @@ Cross-language testing shows that many formats (YAML, HCL, Gherkin, PLC language
 
 <a id="agbs-6410-1-2"></a>
 
-### 6410.1.2 — Markup Language Structural Placement (SHOULD)
+#### 6410.1.2 — Markup Language Structural Placement (SHOULD)
 
-### Scope
+##### Scope
 
 This rule applies to markup-oriented languages such as HTML, XML, and similar tree-structured formats.  
 
-### Rules
+##### Rules
 
 1. SCP markers SHOULD be placed at element boundaries rather than within element tag syntax or attribute lists.
 
@@ -3716,7 +3718,7 @@ This rule applies to markup-oriented languages such as HTML, XML, and similar tr
 
 3. SCP markers SHOULD avoid placement that interferes with tag readability or formatting alignment.
 
-### Rationale (Non-Normative)
+##### Rationale (Non-Normative)
 
 Markup languages already express structure through element nesting. SCP markers are most effective when grouping logical regions rather than duplicating existing element structure.  
 
@@ -3724,13 +3726,13 @@ Markup languages already express structure through element nesting. SCP markers 
 
 <a id="agbs-6410-1-3"></a>
 
-### 6410.1.3 — Markup SCP Optionality Handling (SHOULD)
+#### 6410.1.3 — Markup SCP Optionality Handling (SHOULD)
 
-### Purpose
+##### Purpose
 
 Markup-heavy artifacts such as HTML and CSS may become visually dense when SCP markers are applied extensively. This subsection defines how SCP optionality may be handled in such cases without breaking protocol expectations.  
 
-### Rules
+##### Rules
 
 1. When generating markup-heavy artifacts, AIs SHOULD offer the operator the option to:
 - emit SCP markers normally, or
@@ -3744,7 +3746,7 @@ Markup-heavy artifacts such as HTML and CSS may become visually dense when SCP m
 
 5. When SCP is intentionally omitted or stripped, AIs SHOULD inform the operator that future troubleshooting may require manual targeting or broader context selection.
 
-### Rationale (Non-Normative)
+##### Rationale (Non-Normative)
 
 Markup languages already encode structural grouping through element nesting. In dense documents, SCP markers may add visual noise. Allowing operator choice preserves readability while maintaining protocol transparency regarding troubleshooting trade-offs.  
 
@@ -3754,19 +3756,24 @@ Markup languages already encode structural grouping through element nesting. In 
 
 ### 6410.2 — Canonical Marker Syntax
 
-Markers use:
+An SCP opening marker defines a contiguous addressable source interval.
+
+Opening markers use:
     # [ID] Intent description
 
-Closure markers use:
+Closing markers use:
     # [-----END [ID]-----]
 
 Rules:
 
-- Every non-beacon block must close.
-- END markers must be reachable.
-- Identifiers must match opening block.
+- Every non-beacon opening MUST have exactly one matching END marker with the same identifier, using the closure payload shown above. The opening intent label is not repeated in the closure payload; only the identifier appears.
+- Closures MUST be properly nested (last opened, first closed). Non-beacon intervals MUST NOT cross or interleave.
+- A beacon is implicitly delimited by the next beacon opening or by EOF, whichever comes first. Beacons MUST NOT carry END markers. Every non-beacon opening within a beacon MUST close before the next beacon opening or before EOF.
+- Runtime reachability of END markers is not required. Placement discipline for END markers is governed by §[6410.7](#agbs-6410-7).
 
-If structural validation of SCP markers fails after deterministic validation of closure and identifier matching, execution MUST fail closed in accordance with §[2300](#agbs-2300).  
+If structural validation of SCP markers fails after deterministic validation of closure and identifier matching, execution MUST fail closed in accordance with §[2300](#agbs-2300).
+
+The closure payload defined above is the default payload. Where the host comment grammar forbids two consecutive ASCII hyphens inside a comment body (including XML and SGML-family grammars), the lexically restricted payload profile defined in §[6410.2.2](#agbs-6410-2-2) MUST be used instead. The default payload applies to all other grammars.
 
 ---
 
@@ -3774,11 +3781,11 @@ If structural validation of SCP markers fails after deterministic validation of 
 
 ### 6410.2.1 — End-of-File Sentinel Marker (SHOULD)
 
-### Purpose
+#### Purpose
 
 This subsection defines an optional file-level sentinel marker that visually terminates a program file, parallel to how `[-----END [ID]-----]` closes a block. The sentinel aids human readability and provides a stable positional anchor for TTP insertion instructions that need to reference the end of a file (e.g., "insert after `# [-----END [020]-----]` and before `# [----- END FILE -----]`").
 
-### Syntax
+#### Syntax
 
 The sentinel takes the form:
     <carrier> [----- END FILE -----]
@@ -3789,11 +3796,11 @@ Where `<carrier>` is the native comment carrier for the target language, selecte
     -- [----- END FILE -----]     (SQL, Haskell, Ada, ...)
     ; [----- END FILE -----]      (Lisp, Clojure, Assembly, ...)
 
-### Rules
+#### Rules
 
 1. The sentinel SHOULD appear as the final non-blank line of a program file.
 
-2. The sentinel MUST use exactly one valid comment carrier for the target language, selected per §[6410.11](#agbs-6410-11) and §[6410.12](#agbs-6410-12).
+2. The sentinel MUST use exactly one native comment carrier for the grammar in effect at the artifact's actual end, selected and validated per §[6410.11](#agbs-6410-11), §[6410.12](#agbs-6410-12), and (for multi-region artifacts) §[6410.12.1](#agbs-6410-12-1). The complete carrier plus the sentinel payload, including any positional restrictions imposed by the host grammar at EOF, MUST satisfy §[6410.11](#agbs-6410-11) rule 4 before emission. Where the host comment grammar at EOF forbids two consecutive ASCII hyphens inside a comment body, the sentinel payload MUST use the restricted profile defined in §[6410.2.2](#agbs-6410-2-2) consistently with all END markers in that grammar's region.
 
 3. The sentinel MUST be ASCII-only per §[6410.13](#agbs-6410-13).
 
@@ -3803,17 +3810,63 @@ Where `<carrier>` is the native comment carrier for the target language, selecte
 
 6. Omission of the sentinel is not a compliance failure. Presence or absence of the sentinel MUST NOT affect SCP structural validation under §[6410.7](#agbs-6410-7).
 
-### TTP Addressing
+#### TTP Addressing
 
 TTP instructions MAY reference the sentinel as a positional anchor (e.g., "insert after `# [-----END [020]-----]` and before `# [----- END FILE -----]`"). When used as a TTP anchor, the sentinel is addressed by its literal text, not as an SCP tier, and is not subject to the hierarchical path resolution rules of §[6510](#agbs-6510).
 
-### Rationale (Non-Normative)
+#### Rationale (Non-Normative)
 
 Program files written with SCP scaffolding end with a block closure marker (`[-----END [ID]-----]`) that visually resembles any other block closure in the file. The lack of a distinct file-termination signal makes it harder to confirm at a glance whether a file is complete, and makes TTP instructions that target the end of a file ambiguous.
 
 A dedicated sentinel with a visually distinct shape (spaces inside the brackets, bare `END FILE` keyword rather than a bracketed identifier) provides an unambiguous file-level anchor without introducing new structural semantics or colliding with the identifier namespace governed by §[6410.4](#agbs-6410-4) and §[6410.5](#agbs-6410-5).
 
 The convention parallels post-processor end-of-program comments common in CNC NC files, where a terminating sentinel confirms output completeness and provides a stable reference for operator and programmer communication.
+
+---
+
+<a id="agbs-6410-2-2"></a>
+
+### 6410.2.2 — Lexically Restricted Marker Payloads (MUST)
+
+#### Purpose
+
+The default closure payload `[-----END [ID]-----]` (§[6410.2](#agbs-6410-2)) and the default EOF sentinel payload `[----- END FILE -----]` (§[6410.2.1](#agbs-6410-2-1)) each contain a run of consecutive hyphen characters. Some native comment grammars (including XML, XHTML, and SGML-family comment bodies per W3C XML 1.0 Fifth Edition §2.5) prohibit two or more consecutive ASCII hyphens inside a comment body. Under the default payloads, SCP closures and the EOF sentinel are not legal comment content in those grammars. This subsection defines a single approved restricted payload profile that satisfies the double-hyphen prohibition while preserving SCP addressing semantics.
+
+#### Scope
+
+This subsection applies to any marker emitted inside a comment body whose host grammar forbids two consecutive ASCII hyphens, including but not limited to XML, XHTML, SGML, and derived grammars that inherit the same comment-body restriction. This subsection does NOT apply to grammars that accept consecutive hyphens inside comment bodies; those grammars continue to use the default payloads defined in §[6410.2](#agbs-6410-2) and §[6410.2.1](#agbs-6410-2-1).
+
+#### Restricted Payload Profile
+
+Where this subsection applies, AIs MUST use the following restricted payload profile for END markers and the EOF sentinel:
+
+Closure marker:
+    [=====END [ID]=====]
+
+EOF sentinel:
+    [===== END FILE =====]
+
+Opening marker payloads (`[ID] Intent description`) are unchanged under this profile; openings contain no consecutive-hyphen run and do not need substitution.
+
+#### Rules
+
+1. The restricted payload profile MUST be applied consistently to every END marker and the EOF sentinel (where present) within any comment body governed by the double-hyphen prohibition. Mixing default and restricted payloads within one comment grammar is prohibited.
+
+2. The restricted payload has identical identifier, nesting, optionality, and TTP addressing semantics to the default payload defined in §[6410.2](#agbs-6410-2). A closure `[=====END [ID]=====]` closes the same opening and resolves to the same TTP target as a closure `[-----END [ID]-----]` would under the default payload.
+
+3. No sequence of two or more consecutive ASCII hyphens may appear anywhere inside a comment body governed by this subsection, including inside intent labels, FSDC `[SCOPE]` / `[OUT-OF-SCOPE]` / `[FSDC]` / `[PRE]` / `[POST]` / `[SIDE]` / `[ERR]` tag content, or any other marker payload content. Payload text that would introduce such a sequence MUST be rephrased before emission.
+
+4. Validators MUST recognize the restricted payload profile in its legal comment context under the host grammar. Validators MUST NOT recognize the restricted payload profile inside opaque literal data (CDATA sections, string literals, embedded data blocks); literal-region protection defined in §[6410.9.5](#agbs-6410-9-5) continues to apply.
+
+5. No decorative or arbitrary substitutions of the hyphen run are authorized. Only the equals-sign profile defined in this subsection is approved. Other grammars that forbid the default payload MUST either use this profile (if applicable) or a profile explicitly defined by a future AGBS subsection.
+
+6. If neither the default payload (§[6410.2](#agbs-6410-2)) nor an approved restricted payload profile is usable at a marker's placement site under the host grammar, execution MUST fail closed in accordance with §[2300](#agbs-2300).
+
+#### Rationale (Non-Normative)
+
+XML comment grammar (W3C XML 1.0 Fifth Edition §2.5) forbids the sequence `--` inside a comment body. The default SCP closure payload contains `-----` (five consecutive hyphens), which contains three overlapping `--` sequences, so a closure inside an XML comment is not well-formed XML. Testing confirmed that an unmodified SCP-scaffolded XML artifact is rejected by a standards-compliant XML parser at the first closure line.  
+The equals-sign profile preserves the visual weight and ASCII-only discipline of the default payload while trivially satisfying the double-hyphen prohibition. The restricted payload is intentionally narrow in scope: it is a single approved alternative, not a general license to substitute delimiter characters. Grammars with different prohibitions (if any emerge) require their own explicit profile subsection rather than inventing ad-hoc substitutions.  
+The scope limitation to grammars with the double-hyphen prohibition prevents unnecessary payload churn in languages where the default payload is already legal comment content.
 
 ---
 
@@ -3834,21 +3887,21 @@ Beacon tiers:
 
 ### 6410.4 — Identifier Rules
 
-Identifiers must:
+#### Identifiers must:
 
 - Be numeric.
 - Respect hierarchical nesting.
 - Avoid reuse within scope.
 - If ambiguity remains after deterministic identifier resolution attempts, execution MUST fail closed in accordance with §[2300](#agbs-2300).
 
-Beacon ID Scheme (MUST)
+#### Beacon ID Scheme (MUST)
 
 - Beacon block IDs MUST use the canonical sequence:
   [10000], [20000], [30000], ... increasing by 10000 per beacon.
 - Beacon IDs MUST be unique within a file.
 - Beacon IDs MUST NOT reuse [010]/[020] or [100]/[200] tier ranges.
 
-Sub-Tier ID Scheme (MUST)
+#### Sub-Tier ID Scheme (MUST)
 
 - Sub-tier identifiers MUST begin at the canonical initial slot of
   their tier and increment in canonical order:
@@ -3867,6 +3920,23 @@ Sub-Tier ID Scheme (MUST)
   for SCP identifier selection: two agents given the same source MUST
   reach the same identifier for a given block rather than differing on
   whether the sole block in a scope is [010] or [020].
+- Sub-tier scope is defined by the immediately enclosing SCP opening
+  marker, not by the nearest enclosing marker of a different tier. Opening
+  a new local block establishes a new sub-tier scope; the first identifier
+  allocated within that new scope MUST be the tier's initial slot ([001]
+  for a local tier), regardless of the identifier sequence in effect in
+  the enclosing scope. Nested local blocks therefore restart the local
+  identifier sequence at [001] within each new opening.
+- A new beacon resets the entire sub-tier scope chain. Subsystem, method,
+  and local identifier sequences begin fresh within each beacon. Non-
+  beacon SCP scopes MUST NOT cross a beacon boundary; a non-beacon scope
+  opened in one beacon MUST close before the next beacon opens or before
+  EOF.
+- Allocation scope (which identifier an opening marker receives) and
+  structural containment (which opening markers enclose a given block
+  in the source) are distinct. The sub-tier ID scheme governs allocation
+  only. Containment is governed by lexical nesting and is addressed
+  through the full TTP hierarchical path (§[6510](#agbs-6510)).
 
 ---
 
@@ -3876,21 +3946,23 @@ Sub-Tier ID Scheme (MUST)
 
 SCP identifiers are required to be unique within their enclosing structural scope, not globally across an entire file unless explicitly required by project or operator policy.  
 
-### Rules
+#### Rules
 
-1. Identifier uniqueness MUST be enforced within the immediate enclosing SCP scope chain.
+1. Identifier uniqueness MUST be enforced within the immediate enclosing SCP opening marker. "Immediate enclosing" means the SCP opening marker that directly contains the identifier in source order, not the nearest marker of a different tier. A local block directly contained by another local block is in the inner local's scope, not the enclosing method's scope.
 
-2. Identifiers MAY be reused in different branches or scopes provided that SCP addressing remains unambiguous when expressed as a full hierarchical path.
+2. Identifiers MAY be reused in different scopes, including across sibling methods, across local blocks under different parents, and across files, provided every full TTP hierarchical path in the artifact resolves to exactly one target. Identical identifiers across files are permitted because §[6510](#agbs-6510) paths begin with the file path.
 
-3. TTP operations MUST resolve targets using the full SCP path (file → beacon → class → method → local tiers), not by identifier token alone.
+3. TTP operations MUST resolve targets using the full SCP hierarchical path (file → beacon → subsystem → method → local tier chain), not by identifier token alone. A path that resolves to zero targets or to more than one target MUST fail closed in accordance with §[2300](#agbs-2300). Containment paths MUST preserve every enclosing SCP marker in source order, including every nested local parent; a path that elides a local parent that actually contains the target is non-conformant.
 
 4. AIs MUST NOT enforce global identifier uniqueness unless explicitly instructed to do so.
 
-### Rationale (Non-Normative)
+#### Rationale (Non-Normative)
 
 Cross-language testing demonstrates that requiring global uniqueness introduces unnecessary allocation friction while providing no benefit to deterministic targeting, which already relies on hierarchical addressing.  
 
 ---
+
+<a id="agbs-6410-5-1"></a>
 
 #### 6410.5.1 — TTP Evidence Requirement (MUST)
 
@@ -3906,13 +3978,11 @@ This requirement implements §[2401](#agbs-2401) for code-level modification wor
 
 ### 6410.6 — Scaffold Requirements
 
-Functions and methods must:
+A callable's method-tier opening and its matching closure together constitute the minimum SCP scaffold for that callable. Inner Local Blocks SHOULD be introduced only for meaningful segmentation or where a needed TTP target would not otherwise exist.
 
-- Contain SCP blocks.
-- Provide logical segmentation.
-- Allow deterministic targeting.
+Where inner blocks are used, each block SHOULD represent a logical operation rather than an arbitrary split, and the resulting segmentation MUST allow deterministic targeting per §[6410.4](#agbs-6410-4) and §[6510](#agbs-6510).
 
-Blocks should represent logical operations, not arbitrary splits.  
+A trivial callable body (a single return, a single assignment, a direct delegation) is fully scaffolded by its Method/Function-tier opening and closure alone. AIs MUST NOT synthesize inner Local Blocks, additional callables, or intervening tiers solely to populate the scaffold; such synthesis violates the anti-slop discipline of §[6410.14.3](#agbs-6410-14-3) and the no-artificial-tier rule of §[6410.1.1](#agbs-6410-1-1).
 
 ---
 
@@ -3922,22 +3992,23 @@ Blocks should represent logical operations, not arbitrary splits.
 
 SCP block closures using END markers are structural annotations intended to visually group code regions for human readability and deterministic navigation.  
 
-### Rules
+#### Rules
 
-1. Every SCP opening marker that requires closure MUST have a corresponding END marker using the same identifier and label.
+1. Every non-beacon SCP opening marker MUST have exactly one matching END marker carrying the same identifier, using the closure payload defined in §[6410.2](#agbs-6410-2). The opening intent label is not part of the closure payload and is not repeated at closure.
 
-2. Beacon-level SCP markers do NOT require closing END markers. Beacons serve as top-level navigation anchors and remain implicitly open for the duration of the file.
+2. Beacon-level SCP markers MUST NOT carry END markers. Each beacon is implicitly delimited by the next beacon opening in source order or by EOF, whichever comes first. Every non-beacon opening within a beacon MUST close before that beacon's delimiter.
 
-3. END markers MUST appear within the lexical scope of the block they close and MUST NOT create ambiguity about block boundaries.
+3. An END marker MUST appear at the annotated region's boundary in a syntactically valid comment position for the host language. It MAY be placed immediately before the native closing delimiter of the construct that bounds the region, or immediately after that construct's complete syntactic form, provided (a) the resulting interval remains inside its enclosing SCP region, (b) the interval does not include unrelated intervening constructs, and (c) the association with the matching opening marker remains unambiguous.
 
-4. Runtime reachability of END markers is NOT required.
-   END markers MAY legally appear after early return, exit, break, or termination statements if doing so preserves visual grouping and structural clarity of the annotated block.
+4. Closures MUST be properly nested (last opened, first closed). Non-beacon intervals MUST NOT cross or interleave. A closure that does not close the most recently opened still-open non-beacon marker is non-conformant.
 
-5. END markers MUST NOT be placed in a way that causes confusion regarding which block is being closed.
+5. Runtime reachability of END markers is NOT required. END markers MAY legally appear after early return, exit, break, or termination statements if doing so preserves visual grouping and structural clarity of the annotated block.
+
+6. A single-line declaration or expression need not receive an SCP opening marker. If a non-beacon opening is emitted, it MUST close. Singleton opening markers without a matching closure are not authorized unless separately defined by a future specification.
 
 If closure validation fails after deterministic structural evaluation, execution MUST fail closed in accordance with §[2300](#agbs-2300).  
 
-### Rationale (Non-Normative)
+#### Rationale (Non-Normative)
 
 SCP END markers are structural aids rather than executable semantics. Requiring runtime reachability causes unnecessary friction in languages where early exits are idiomatic. Structural clarity, rather than execution flow, governs compliance.  
 
@@ -3947,27 +4018,51 @@ SCP END markers are structural aids rather than executable semantics. Requiring 
 
 ### 6410.7.1 — Parenthesis-Heavy Syntax Structural Placement (SHOULD)
 
-### Scope
+#### Scope
 
 This rule applies to languages and syntaxes where structural scope is primarily expressed through parentheses or similar nesting forms, including but not limited to Lisp-family languages.  
 
-### Rule
+#### Rule
 
-In parenthesis-heavy syntaxes, END markers SHOULD be placed so that they appear visually and lexically within the intended structural form’s scope whenever feasible.  
+In parenthesis-heavy syntaxes, END markers SHOULD be placed using the "immediately before the native closing delimiter" boundary defined in §[6410.7](#agbs-6410-7) rule 3 whenever placement after the complete form would create visual or structural ambiguity with sibling expressions.
 
 Specifically:
 
-- END markers SHOULD appear before the closing parentheses that end the intended region when placement after closure would create visual or structural ambiguity.
+- END markers SHOULD appear immediately before the closing parentheses that end the intended region when placement after closure would create visual or structural ambiguity.
 
-- Placement MUST preserve readability and intended grouping rather than strictly follow execution flow.
+- Placement MUST preserve readability and the intended structural association rather than strictly follow execution flow.
 
-### Constraints
+#### Constraints
 
 This rule does not override closure requirements in §[6410.7](#agbs-6410-7).  Enforcement of closure compliance, including fail-closed behavior, remains governed by §[6410.7](#agbs-6410-7).  
 
-### Rationale (Non-Normative)
+#### Rationale (Non-Normative)
 
 Paren-heavy languages can cause END markers to appear outside the intended form if closures occur earlier in the expression. Placing markers within the visual scope maintains readability and preserves deterministic troubleshooting targeting.  
+
+---
+
+<a id="agbs-6410-7-2"></a>
+
+### 6410.7.2 — Separated Declaration and Implementation Intervals (SHOULD)
+
+#### Scope
+
+This rule applies to languages and project patterns in which a single logical callable, type, or module is expressed as a declaration site and a separately located implementation site. Examples include Ada and SPARK package specification and body, PL/SQL package specification and body, ABAP class definition and implementation sections, Delphi and Object Pascal interface and implementation sections, Objective-C interface header (`.h`) and implementation (`.m`), and C/C++ header and translation unit.
+
+#### Rule
+
+Declarations and their separately located implementations MUST NOT share a single non-contiguous or crossing SCP interval. Each site MUST be addressed as its own separately closed SCP interval under its actual parent in the source.
+
+Specifically:
+
+- When both sites occupy the same physical file (for example, ABAP class definition and implementation sections, Delphi interface and implementation sections), each site MUST open and close its own SCP interval. Opening a Method/Function-tier marker inside a declaration section and closing it inside an implementation section is prohibited; such a crossing is rejected under §[6410.7](#agbs-6410-7) rule 4 (proper nesting) and §[6410.4](#agbs-6410-4) (scope-chain discipline).
+
+- When declaration and implementation occupy different physical files (for example, PL/SQL package specification and body files, Ada spec and body files, C/C++ header and translation unit, Objective-C `.h` and `.m`), each file carries its own SCP hierarchy. Identical numeric TTP paths across the two files are permitted per §[6410.5](#agbs-6410-5) rule 2, because §[6510](#agbs-6510) paths begin with the file path and so remain unambiguous.
+
+#### Rationale (Non-Normative)
+
+The pattern surfaces in several language families; a language-independent contiguous-interval rule removes the need for per-language carve-outs. The fear that separately located spec and body files with identical numeric IDs are ambiguous is unfounded because §[6510](#agbs-6510) paths include file identity by construction.
 
 ---
 
@@ -3975,11 +4070,14 @@ Paren-heavy languages can cause END markers to appear outside the intended form 
 
 ### 6410.8 — Runnable Program Constraints
 
-Programs must:
+Programs MUST:
 
-- Place entry points within SCP structures.
-- Avoid execution outside SCP scaffolding.
-- Preserve deterministic execution mapping.
+- Place entry points within SCP structures where the host grammar permits.
+- Preserve deterministic execution mapping between source and SCP scaffolding.
+
+Programs MUST preserve required language prologues, directives, and format headers at their mandated source positions, including but not limited to interpreter shebang lines, XML declarations, module and source-format headers, PostScript `%!` headers, JCL JOB cards, COBOL fixed-format column headers, and RPG `**free` directives. The first SCP marker in the artifact MUST be placed at the first position where the host grammar permits a comment; it MUST NOT be inserted before or inside a required prologue or directive.
+
+AIs MUST NOT synthesize an entry point, an enclosing class, a wrapper callable, or any other source construct solely to imitate a reference implementation's shape or to populate an otherwise-empty SCP tier. Synthesis of a construct the host language does not require is a §[6410.1.1](#agbs-6410-1-1) rule 3 violation.
 
 ---
 
@@ -4048,7 +4146,7 @@ Canonical minting MUST occur only after the post-stitch verification gate and pr
 
 SCP markers MUST NOT be inserted inside literal regions or syntactic constructs where comment injection can alter program meaning.  
 
-### Prohibited insertion locations
+##### Prohibited insertion locations
 
 SCP markers MUST NOT appear within:
 
@@ -4058,11 +4156,15 @@ SCP markers MUST NOT appear within:
 - template literals or interpolation blocks,
 - embedded data literals or quoted code blocks.
 
-### Placement rule
+##### Placement rule
 
 If a marker would otherwise be placed within a prohibited region, the marker MUST be moved to the nearest syntactically valid comment position outside the prohibited region, while preserving the intended structural association as closely as possible.  
 
-### Rationale (Non-Normative)
+##### Executable code island carve-out
+
+The prohibited regions enumerated above are those whose content the host runtime treats as data. An explicitly identifiable executable code island parsed as source by an established language mechanism (for example, PL/pgSQL dollar-quoted procedural bodies, embedded JavaScript inside HTML `<script>` islands, JSX expression regions inside JavaScript source) is not a prohibited region for SCP markers, provided the conditions of §[6410.12.1](#agbs-6410-12-1) rule 7 are satisfied. If executable status or region boundaries cannot be determined deterministically, the AI MUST treat the content as data under this subsection and keep markers outside.
+
+##### Rationale (Non-Normative)
 
 This rule prevents semantic corruption and reduces injection or breakout risk when generating or editing code across languages with complex literal forms.  
 
@@ -4076,7 +4178,11 @@ This rule prevents semantic corruption and reduces injection or breakout risk wh
 
 #### 6410.10.1 — Canonical Python SCP Example
 
-This example defines canonical SCP usage in Python.  
+##### Purpose
+
+This example defines canonical SCP usage in Python.
+
+##### Example
 
 ```python
 # [10000] Beacon intent: Core logic
@@ -4098,6 +4204,8 @@ class DataProcessor:
 
 
     # [020] Method intent: add valid integers
+    # [SCOPE] filters values and appends positive integers to self.items; no persistence
+    # [OUT-OF-SCOPE] logging, error reporting, external calls
 
     def add_items(self, values: list[int]) -> None:
 
@@ -4109,10 +4217,10 @@ class DataProcessor:
         # [002] iterate values
         for v in values:
 
-            # [003] validate and append
+            # [001] validate and append
             if v > 0:
                 self.items.append(v)
-            # [-----END [003]-----]
+            # [-----END [001]-----]
 
         # [-----END [002]-----]
 
@@ -4120,6 +4228,8 @@ class DataProcessor:
 
 
     # [030] Method intent: summarize values
+    # [SCOPE] computes a read-only summary string from self.name and self.items
+    # [OUT-OF-SCOPE] mutation of instance state, persistence, external calls
 
     def summarize(self) -> str:
 
@@ -4137,6 +4247,7 @@ class DataProcessor:
 # [20000] Beacon intent: Execution entry
 
 # [010] run demonstration
+# [SCOPE] constructs DataProcessor and prints the summary; no persistence or external calls
 
 def main() -> None:
 
@@ -4163,8 +4274,333 @@ if __name__ == "__main__":
 
 # [----- END FILE -----]
 ```
+##### Notes
 
-Note: Example Python code maintained here mainly for human-readable reference. Slightly superseded by §[6410.11](#agbs-6410-11) — "Comment Carrier Selection and Normalization" to handle more programming languages.  
+Example Python code maintained here mainly for human-readable reference. Slightly superseded by §[6410.11](#agbs-6410-11) — "Comment Carrier Selection and Normalization" to handle more programming languages.  
+
+---
+
+<a id="agbs-6410-10-2"></a>
+
+#### 6410.10.2 — Canonical Parenthesis-Heavy SCP Example (Clojure)
+
+##### Purpose
+
+This example illustrates SCP in a parenthesis-heavy functional language. It demonstrates the repeated-semicolon introducer as ONE carrier per §[6410.11](#agbs-6410-11) rule 1, END placement immediately before the native closing delimiter per §[6410.7](#agbs-6410-7) rule 3 and §[6410.7.1](#agbs-6410-7-1), sibling-local allocation at method scope per §[6410.4](#agbs-6410-4), and the FSDC scope declaration (simple) variant on a qualifying function.
+
+##### Example
+
+```clojure
+;; [10000] Beacon intent: core data processing
+
+;; [100] Subsystem intent: positive integer accumulation
+(ns data-processor.core)
+
+;; [010] Function intent: filter and accumulate positive integers
+;; [SCOPE] filters a sequence, retains positives, returns the accumulated vector; no persistence
+;; [OUT-OF-SCOPE] side effects, exception translation, persistence
+(defn add-items [values]
+
+  ;; [001] validate input
+  (when (nil? values)
+    (throw (IllegalArgumentException. "values must not be nil")))
+  ;; [-----END [001]-----]
+
+  ;; [002] filter and accumulate
+  (let [positives (filter pos? values)]
+    (vec positives))
+  ;; [-----END [002]-----]
+  )
+;; [-----END [010]-----]
+
+;; [-----END [100]-----]
+
+;; [----- END FILE -----]
+```
+
+##### Notes (Non-Normative)
+
+The repeated `;;` introducer is a single compound carrier per §[6410.11](#agbs-6410-11) rule 1; it is not `;` followed by a secondary `;`. Local blocks `[001]` and `[002]` are siblings inside method `[010]`, so they sequence as `[001]` and `[002]`, not as `[001]` restarted twice. The `;; [-----END [010]-----]` marker appears immediately after the `defn` form's complete syntactic form per §[6410.7](#agbs-6410-7) rule 3 option (b); placement immediately before `defn`'s closing paren would also conform. The example carries no destructor or framework hook, so §[6410.14.5](#agbs-6410-14-5) constructor-exclusion rules are not exercised here.
+
+---
+
+<a id="agbs-6410-10-3"></a>
+
+#### 6410.10.3 — Canonical Declarative SCP Example (Kubernetes YAML)
+
+##### Purpose
+
+This example illustrates SCP applied to a declarative manifest. It demonstrates skipped Local tier per §[6410.1.1](#agbs-6410-1-1) rule 4, Method/Function-tier markers used for addressing without implying callable status per §[6410.1.1](#agbs-6410-1-1) rule 5, and absence of FSDC on non-callable declarations per §[6410.14.4](#agbs-6410-14-4).
+
+##### Example
+
+```yaml
+# [10000] Beacon intent: application deployment
+
+# [100] Subsystem intent: web tier
+
+# [010] Deployment: web
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: web
+spec:
+  replicas: 3
+  selector:
+    matchLabels:
+      app: web
+  template:
+    metadata:
+      labels:
+        app: web
+    spec:
+      containers:
+        - name: web
+          image: registry.example.com/web:latest
+# [-----END [010]-----]
+
+# [020] Service: web
+apiVersion: v1
+kind: Service
+metadata:
+  name: web
+spec:
+  selector:
+    app: web
+  ports:
+    - port: 80
+      targetPort: 8080
+# [-----END [020]-----]
+
+# [-----END [100]-----]
+
+# [----- END FILE -----]
+```
+
+##### Notes (Non-Normative)
+
+No Local tier markers are emitted; the manifest sub-structure (`spec`, `template`, `containers`) is already addressable through YAML's own structural keys, so adding Local markers would violate §[6410.1.1](#agbs-6410-1-1) rule 3 (no artificial tier creation). Method/Function-tier markers `[010]` and `[020]` provide TTP addressing anchors but do not imply that the manifest resources are callables; per §[6410.14.4](#agbs-6410-14-4) and §[6410.1.1](#agbs-6410-1-1) rule 5, no FSDC is applied. The `#` carrier is used uniformly throughout per §[6410.11](#agbs-6410-11) and §[6410.12](#agbs-6410-12).
+
+---
+
+<a id="agbs-6410-10-4"></a>
+
+#### 6410.10.4 — Canonical XML and Mixed-Language SCP Examples (XML + Vue)
+
+##### Purpose
+
+This subsection carries two small examples. The first demonstrates the §[6410.2.2](#agbs-6410-2-2) restricted payload profile for an XML document whose comment grammar forbids consecutive hyphens. The second demonstrates the §[6410.12.1](#agbs-6410-12-1) per-region carrier rule for a Vue single-file component with three independently parsed language regions.
+
+##### Example A: XML with restricted payload profile
+
+```xml
+<?xml version="1.0" encoding="UTF-8"?>
+
+<!-- [10000] Beacon intent: catalog -->
+<catalog>
+
+  <!-- [100] Subsystem intent: book records -->
+
+  <!-- [010] Book record -->
+  <book id="b001">
+    <title>Example Title</title>
+    <author>Example Author</author>
+  </book>
+  <!-- [=====END [010]=====] -->
+
+  <!-- [=====END [100]=====] -->
+
+</catalog>
+
+<!-- [===== END FILE =====] -->
+```
+
+##### Example B: Vue single-file component with per-region carriers
+
+```vue
+<!-- [10000] Beacon intent: profile card component -->
+
+<template>
+  <!-- [100] Subsystem intent: layout -->
+  <div class="profile-card">
+    <h2>{{ user.name }}</h2>
+    <p>{{ user.email }}</p>
+  </div>
+  <!-- [-----END [100]-----] -->
+</template>
+
+<script>
+// [200] Subsystem intent: component logic
+
+export default {
+  // [010] Method intent: expose component data
+  // [SCOPE] returns the Vue options data function exposing a user object; no persistence
+  data() {
+    return { user: { name: "Example", email: "user@example.com" } };
+  }
+  // [-----END [010]-----]
+};
+// [-----END [200]-----]
+</script>
+
+<style>
+/* [300] Subsystem intent: component styles */
+.profile-card {
+  padding: 1rem;
+  border: 1px solid #ccc;
+}
+/* [-----END [300]-----] */
+</style>
+
+<!-- [----- END FILE -----] -->
+```
+
+##### Notes (Non-Normative)
+
+In Example A, the XML declaration is preserved at its mandated position per §[6410.8](#agbs-6410-8); the first SCP marker follows it. All closures and the EOF sentinel use the restricted payload profile (`=====` instead of `-----`) per §[6410.2.2](#agbs-6410-2-2). Intent text contains no `--` sequence, satisfying §[6410.2.2](#agbs-6410-2-2) rule 3.
+
+In Example B, three carriers appear in one physical file: `<!-- -->` in `<template>`, `//` in `<script>`, `/* */` in `<style>`. Carrier consistency is enforced per region per §[6410.12.1](#agbs-6410-12-1) rule 2, not file-wide. Beacon ID `[10000]` is unique across the physical file per §[6410.12.1](#agbs-6410-12-1) rule 6; Subsystem IDs `[100]`, `[200]`, `[300]` are siblings at that beacon. The EOF sentinel uses the HTML-comment carrier because the grammar in effect at EOF is Vue's SFC-level grammar per §[6410.12.1](#agbs-6410-12-1) rule 5. Vue's template parser is HTML-tolerant; the default payload applies. A strictly XHTML-serialized template would require §[6410.2.2](#agbs-6410-2-2)'s restricted profile for that region.
+
+---
+
+<a id="agbs-6410-10-5"></a>
+
+#### 6410.10.5 — Canonical Separated Declaration and Implementation SCP Example (PL/SQL package)
+
+##### Purpose
+
+This example illustrates SCP addressing across a declaration file and a separately located implementation file, per §[6410.7.2](#agbs-6410-7-2). It demonstrates identical numeric TTP paths in two files resolving unambiguously per §[6410.5](#agbs-6410-5) rule 2, FSDC ownership on the body per §[6410.14.6](#agbs-6410-14-6), and a multi-site modification pattern per §[6540](#agbs-6540).
+
+##### Example: File 1 — `inventory_pkg.sql` (package specification)
+
+```sql
+-- [10000] Beacon intent: inventory package specification
+
+-- [100] Subsystem intent: public interface
+CREATE OR REPLACE PACKAGE inventory_pkg AS
+
+  -- [010] Procedure: add_item
+  PROCEDURE add_item(p_sku IN VARCHAR2, p_qty IN NUMBER);
+  -- [-----END [010]-----]
+
+  -- [020] Function: get_quantity
+  FUNCTION get_quantity(p_sku IN VARCHAR2) RETURN NUMBER;
+  -- [-----END [020]-----]
+
+END inventory_pkg;
+-- [-----END [100]-----]
+/
+
+-- [----- END FILE -----]
+```
+
+##### Example: File 2 — `inventory_pkg_body.sql` (package body)
+
+```sql
+-- [10000] Beacon intent: inventory package body
+
+-- [100] Subsystem intent: implementation
+CREATE OR REPLACE PACKAGE BODY inventory_pkg AS
+
+  -- [010] Procedure: add_item
+  -- [FSDC] persistent write to inventory table; body is the owner interval per §6410.14.6
+  -- [PRE] p_sku is a registered SKU; p_qty is positive
+  -- [POST] inventory row for p_sku has qty incremented by p_qty
+  -- [SIDE] persistent write: UPDATE inventory SET qty = qty + :p_qty WHERE sku = :p_sku
+  -- [ERR] raises NO_DATA_FOUND if SKU not registered
+  PROCEDURE add_item(p_sku IN VARCHAR2, p_qty IN NUMBER) IS
+  BEGIN
+    UPDATE inventory SET qty = qty + p_qty WHERE sku = p_sku;
+    IF SQL%ROWCOUNT = 0 THEN
+      RAISE NO_DATA_FOUND;
+    END IF;
+  END add_item;
+  -- [-----END [010]-----]
+
+  -- [020] Function: get_quantity
+  -- [FSDC] persistent read from inventory table; body is the owner interval per §6410.14.6
+  -- [PRE] p_sku is a registered SKU
+  -- [POST] returns the current qty for p_sku, or NULL if unregistered
+  -- [ERR] NO_DATA_FOUND caught and translated to NULL return
+  FUNCTION get_quantity(p_sku IN VARCHAR2) RETURN NUMBER IS
+    v_qty NUMBER;
+  BEGIN
+    SELECT qty INTO v_qty FROM inventory WHERE sku = p_sku;
+    RETURN v_qty;
+  EXCEPTION
+    WHEN NO_DATA_FOUND THEN
+      RETURN NULL;
+  END get_quantity;
+  -- [-----END [020]-----]
+
+END inventory_pkg;
+-- [-----END [100]-----]
+/
+
+-- [----- END FILE -----]
+```
+
+##### Notes (Non-Normative)
+
+The two files carry identical numeric paths `[10000]/[100]/[010]` and `[10000]/[100]/[020]`, but the full TTP paths `inventory_pkg.sql/[10000]/[100]/[010]` and `inventory_pkg_body.sql/[10000]/[100]/[010]` are distinct because §[6510](#agbs-6510) paths begin with the file path (§[6410.5](#agbs-6410-5) rule 2). FSDC appears on the body file per §[6410.14.6](#agbs-6410-14-6); the spec carries no FSDC because the body is the designated owner interval. A modification that changes a procedure's signature in the spec and its implementation in the body is a multi-target operation per §[6540](#agbs-6540); each site must be cited as its own TTP target with §[6410.5.1](#agbs-6410-5-1) evidence.
+
+---
+
+<a id="agbs-6410-10-6"></a>
+
+#### 6410.10.6 — Canonical Framework Hook and Persistent I/O SCP Example (PyQt6)
+
+##### Purpose
+
+This example illustrates the FSDC contract block (rich) variant per §[6410.14.1](#agbs-6410-14-1) and §[6410.14.2](#agbs-6410-14-2) on a non-trivial constructor that performs persistent I/O. It demonstrates the §[6410.14.5](#agbs-6410-14-5) qualifying-threshold path where a constructor regains FSDC qualification (persistent I/O during construction) and the §[6410.14.2](#agbs-6410-14-2) trigger-based variant selection where both persistent I/O and framework-driven lifecycle triggers hold.
+
+##### Example
+
+```python
+# [10000] Beacon intent: main window lifecycle
+
+import json
+from pathlib import Path
+from PyQt6.QtWidgets import QMainWindow
+
+CONFIG_PATH = Path.home() / ".myapp" / "config.json"
+
+# [100] Subsystem intent: main window
+
+class MainWindow(QMainWindow):
+
+    # [010] Method intent: initialize main window
+    # [FSDC] PyQt6 framework-invoked lifecycle; performs persistent read during construction
+    # [PRE] CONFIG_PATH is defined at module scope
+    # [POST] self.config is populated; window title is set from config
+    # [SIDE] persistent read: reads CONFIG_PATH JSON if present; absence treated as empty config
+    # [ERR] malformed JSON raises JSONDecodeError without translation; caller handles
+    def __init__(self):
+        super().__init__()
+        self.config = self._load_config()
+        self.setWindowTitle(self.config.get("title", "My App"))
+    # [-----END [010]-----]
+
+    # [020] Method intent: load configuration from disk
+    # [FSDC] persistent read of user config; invoked at startup and on explicit reload
+    # [PRE] CONFIG_PATH is defined at module scope
+    # [POST] returns the deserialized config dict, or an empty dict if the file is absent
+    # [SIDE] persistent read: reads CONFIG_PATH if it exists
+    # [ERR] malformed JSON raises JSONDecodeError without translation
+    def _load_config(self) -> dict:
+        if not CONFIG_PATH.exists():
+            return {}
+        return json.loads(CONFIG_PATH.read_text())
+    # [-----END [020]-----]
+
+# [-----END [100]-----]
+
+# [----- END FILE -----]
+```
+
+##### Notes (Non-Normative)
+
+The `__init__` method would be a trivial constructor under §[6410.14.5](#agbs-6410-14-5) if it only assigned parameters to fields. It regains FSDC qualification here because it performs persistent I/O (§[6410.14.5](#agbs-6410-14-5) qualifying threshold 1). Rich variant is selected because two §[6410.14.2](#agbs-6410-14-2) triggers hold: persistent I/O with non-trivial semantics (trigger 1) and orchestrator-driven lifecycle (trigger 2 — PyQt6 instantiates `MainWindow` as part of its application-launch sequence). The `_load_config` method is not a framework hook; it is called from `__init__` and from any later reload path, so trigger 2 does not apply to it, but trigger 1 does. Both methods carry rich blocks; family mixing is prohibited per §[6410.14.3](#agbs-6410-14-3). No `[SCOPE]` line appears in either block because rich-variant blocks use `[FSDC]` instead.
 
 ---
 
@@ -4172,35 +4608,32 @@ Note: Example Python code maintained here mainly for human-readable reference. S
 
 ### 6410.11 — Comment Carrier Selection and Normalization (MUST)
 
-### Purpose
+#### Purpose
 
 This subsection establishes deterministic selection and usage of comment carriers for SCP markers across programming languages in order to prevent carrier contamination and cross-language marker drift.  
 
-### Rules
+#### Rules
 
-1. SCP markers MUST use exactly one valid comment carrier for the target language or file format.
+1. SCP markers MUST use exactly one comment form native to the declared language, dialect, source format, and the marker's lexical position. A native comment form MAY require a multi-character introducer, a closing delimiter, mandatory surrounding whitespace, a fixed column position, a token boundary, or a statement terminator. The required components of one native comment form together constitute ONE carrier, not secondary-carrier contamination. A consistent repeated-introducer convention (for example, a run of semicolons at the start of a Lisp comment) MAY be used where the language community recognizes that convention as an ordinary comment form.
 
-2. SCP markers MUST NOT embed a secondary comment carrier inside the marker line.
-   Invalid examples include, but are not limited to:
+2. SCP markers MUST NOT embed a secondary comment carrier inside the marker line. Mixing an introducer from one language with an introducer from another is prohibited. Invalid examples include, but are not limited to:
    
        // # [010] ...
        -- # [010] ...
        ; # [010] ...
        " # [010] ...
-
-3. Once a valid carrier is applied, marker content MUST begin directly with the SCP identifier:
    
-       [ID] Intent description
-   
-   and MUST NOT repeat or embed an additional comment token.
+    Documentation strings (for example, Python triple-quoted docstrings), reader-discard forms (for example, Clojure `#_`), executable no-op idioms, and preprocessing directives that are not native comments of the host grammar MUST NOT substitute for a comment carrier when emitting SCP markers.
 
-4. AIs generating SCP scaffolding MUST select the carrier native to the language being emitted, rather than preserving carriers from previously seen languages.
+3. After the carrier's required syntactic delimiters and any optional formatting whitespace are removed, the marker payload MUST begin with the applicable opening identifier, END marker, EOF sentinel, or FSDC tag line. No additional comment token or secondary prefix may precede the payload. Intent text, contract text, and any other marker payload content MUST NOT contain a sequence that prematurely terminates, escapes, or otherwise invalidates the selected native comment form.
 
-5. Where multiple valid carriers exist for a language or project, the AI SHOULD request operator preference and then use the selected carrier consistently throughout the artifact.
+4. AIs generating SCP scaffolding MUST select the carrier native to the language being emitted, rather than preserving carriers from previously seen languages. The complete carrier plus payload, including positional restrictions imposed by the host grammar or source format (for example, fixed column positions, record-length limits, or statement-terminator requirements), MUST be validated as a single unit. A marker that is syntactically valid in isolation but violates a positional restriction at its placement site is non-conformant.
+
+5. Where multiple valid carriers exist for a language or project, the AI SHOULD request operator preference and then use the selected carrier consistently within the scope governed by that selection. For a homogeneous single-grammar artifact, the scope is the entire artifact. For a physical artifact containing explicitly delimited and independently parsed language regions, the selection applies per region per §[6410.12.1](#agbs-6410-12-1).
 
 If carrier validation fails after deterministic normalization attempts, execution MUST fail closed in accordance with §[2300](#agbs-2300).  
 
-### Rationale (Non-Normative)
+#### Rationale (Non-Normative)
 
 Cross-language SCP testing shows that Python-shaped marker syntax frequently contaminates other languages, producing nested carriers and inconsistent formatting. Normalization ensures deterministic structure, consistent readability, and compatibility across language ecosystems.  
 
@@ -4212,11 +4645,11 @@ See illustrative entry in [Appendix B.5](#agbs-90000-b-5).
 
 ### 6410.12 — Comment Carrier Decision Tree (MUST)
 
-### Purpose
+#### Purpose
 
 This subsection defines a deterministic procedure for selecting the comment carrier used to emit SCP markers in a target language.  
 
-### Decision Tree
+#### Decision Tree
 
 When generating SCP markers, the AI MUST follow this sequence:
 
@@ -4224,40 +4657,95 @@ When generating SCP markers, the AI MUST follow this sequence:
    
    - If the language is not explicitly stated, the AI MUST ask.
 
-2. Determine whether the language has known dialect ambiguity that impacts comment syntax (e.g., SQL variants, assembly dialects, controller dialects).
+2. Determine whether the language has dialect or source-format ambiguity that changes the set of valid comment carriers, their introducer form, or their positional restrictions (for example, SQL variants, assembly dialects, controller dialects, fixed-form vs. free-form FORTRAN or RPG, COBOL source formats, PL/pgSQL executable dollar-quoted bodies).
    
-   - If dialect is required to safely select a carrier and is not specified, the AI MUST ask.
+   - If dialect or source format is required to safely select a carrier and is not specified, the AI MUST ask.
+   - Dialect and source-format resolution MUST occur before carrier selection and MUST be re-checked at any point in generation where the host grammar changes.
 
-3. Determine whether the language supports a single-line [inline](#agbs-term-inline-output) comment carrier.
+3. Determine whether the language supports an ordinary native single-line comment carrier, including line-only, column-sensitive, and consistent repeated-introducer forms recognized by the language community.
    
-   - If YES: use the inline carrier for all SCP marker lines.
+   - If YES: use that carrier for all SCP marker lines. Honor any positional restriction (fixed column, column-span limit, token-boundary requirement).
    
    - If NO: proceed to Step 4.
 
-4. Determine whether the language supports a block comment carrier.
+4. Determine whether the language supports a native bounded (block) comment carrier.
    
-   - If YES: use the block carrier only for SCP marker lines and keep markers on their own lines within the block comment.
+   - If YES: use the block carrier, with each SCP marker as a complete bounded comment on its own line. Opening and closing delimiters belong to the marker's carrier and are not secondary contamination.
    
    - If NO: proceed to Step 5.
 
-5. If the language has no native comment system (or comments are forbidden in the target format), the AI MUST:
+5. Determine whether the language supports a native statement-form comment (for example, SAS `*...;`).
    
-   - Ask the operator for an allowed carrier strategy, OR
-   
-   - Fail closed in accordance with Section §[2300](#agbs-2300) Fail-Closed Requirement and refuse to emit SCP markers into that artifact.
+   - A statement comment MAY be used ONLY when the payload, the statement terminator, and the surrounding statement context are all safe. Intent text containing the statement terminator is unsafe and disqualifies the statement form for that marker; use a native block carrier instead.
+   - If no safe carrier remains at this step: proceed to Step 6.
 
-### Multiple Valid Carriers
+6. If the language has no native comment system, no native comment form is usable at the required position, or the artifact format forbids comments, the AI MUST:
+
+   - Ask the operator whether a supported alternative artifact format or an explicit non-SCP editing workflow is acceptable for this artifact, OR
+   - Fail closed in accordance with §[2300](#agbs-2300) and refuse to emit SCP markers into that artifact.
+
+   In this situation, in-band SCP is inapplicable under the current protocol. AIs MUST NOT:
+
+   - encode faux SCP markers as data keys, data values, or any other non-comment position in the host grammar;
+   - treat structural keys, section headers, or other non-comment grammar features as implicit SCP markers;
+   - claim that an unapproved sidecar file, companion document, or external index satisfies in-band SCP or TTP targeting requirements.
+
+   An approved alternative addressing mechanism, if any, requires a separately defined AGBS subsection; no such mechanism exists at v1.1.0.
+
+Validate the complete carrier plus payload at the placement site, including positional restrictions, before emission. A marker that passes carrier selection but violates a positional restriction at its placement site MUST be rejected under §[6410.11](#agbs-6410-11) rule 4.
+
+#### Multiple Valid Carriers
 
 If multiple valid carriers exist (and dialect is known):
 
 - The AI SHOULD ask the operator or project standard which carrier to prefer.
 - If operator preference is not provided, the AI SHOULD choose the most common native inline carrier for that language and then apply it consistently within the artifact.
 
-### Consistency Requirement
+#### Consistency Requirement
 
-Once a carrier is chosen for an artifact, the AI MUST use it consistently for all SCP marker lines in that artifact.  
+Once a carrier is chosen, the AI MUST use it consistently for all SCP marker lines within the scope the choice governs. For a homogeneous single-grammar artifact, the scope is the entire artifact. For a physical artifact containing explicitly delimited and independently parsed language regions, carrier consistency is enforced per language region per §[6410.12.1](#agbs-6410-12-1).
 
 See illustrative entry in [Appendix B.5](#agbs-90000-b-5).  
+
+---
+
+<a id="agbs-6410-12-1"></a>
+
+### 6410.12.1 — Lexical Carrier Regions and Embedded Source (MUST)
+
+#### Purpose
+
+Some physical artifacts contain more than one host grammar in explicitly delimited regions parsed independently by established language mechanisms. Examples include HTML documents with embedded `<style>` and `<script>` islands, Vue single-file components with `<template>`, `<script>`, and `<style>` blocks, JSX expression regions inside JavaScript or TypeScript, and PL/pgSQL functions whose dollar-quoted body is executable procedural source rather than opaque string data. A single file-wide carrier consistency rule treats these artifacts as non-conformant even when each region uses its own native carrier correctly. This subsection extends §[6410.11](#agbs-6410-11) and §[6410.12](#agbs-6410-12) to handle multi-region artifacts without weakening single-grammar discipline or literal-region protection.
+
+#### Scope
+
+This subsection applies ONLY to physical artifacts containing two or more explicitly delimited language regions that are independently parsed as executable source or markup by an established language mechanism. It does NOT apply to:
+
+- homogeneous single-grammar artifacts, which continue to use §[6410.11](#agbs-6410-11) and §[6410.12](#agbs-6410-12) unchanged,
+- data content embedded inside another host grammar as opaque payload (for example, HTML content inside a YAML scalar, JCL in-stream SYSIN as data), which remains subject to §[6410.9.5](#agbs-6410-9-5) literal-region protection,
+- rendered template data presented to end users (for example, text content inside a JSX element's children, Django template rendered output), which MUST NOT carry SCP marker text.
+
+#### Rules
+
+1. For a homogeneous single-grammar artifact, use the selected native carrier throughout, as governed by §[6410.11](#agbs-6410-11) and §[6410.12](#agbs-6410-12).
+
+2. For a physical artifact containing explicitly delimited and independently parsed language regions, the AI MUST enforce carrier consistency within each language region rather than across the physical file. Each region uses the carrier native to the grammar active at that region's placement site, selected and validated per §[6410.11](#agbs-6410-11) and §[6410.12](#agbs-6410-12).
+
+3. Region boundaries, dialect, and active lexical grammar MUST be resolved before marker placement. An AI MUST NOT emit a marker whose host grammar at the placement site is ambiguous; §[2300](#agbs-2300) fail-closed applies after dialect and region resolution attempts.
+
+4. Within a region, a marker MUST use the carrier valid at its position. AIs MUST NOT switch carriers solely for styling within one region.
+
+5. The optional EOF sentinel (§[6410.2.1](#agbs-6410-2-1)) MUST use the carrier valid at the artifact's actual end under the host grammar. In a multi-region artifact, the sentinel's carrier is determined by the grammar in effect at EOF, not by the artifact's extension or first region.
+
+6. All SCP intervals MUST remain properly nested across the physical file, and beacon identifiers MUST remain unique across the physical file, as governed by §[6410.2](#agbs-6410-2) and §[6410.4](#agbs-6410-4). Carrier switches MUST NOT establish implicit SCP scopes and MUST NOT reset identifier sequences. TTP paths continue to address the physical artifact and its actual marker hierarchy, not the per-region view.
+
+7. An explicitly identifiable executable code island parsed as source by an established language mechanism MAY carry SCP markers in comments native to the inner grammar, provided the comment injection preserves the outer delimiters, encoding, runtime meaning, and source-position mapping expected by the host runtime. PL/pgSQL dollar-quoted executable bodies, embedded JavaScript inside HTML `<script>` islands, and JSX expression regions inside JavaScript source are representative examples. If executable status or region boundaries cannot be determined deterministically, the AI MUST treat the content as data under §[6410.9.5](#agbs-6410-9-5) and keep markers outside.
+
+8. AIs MUST NOT inject SCP marker text into rendered template data, opaque string payloads, embedded data literals, or any content that the host runtime will emit verbatim to an end user or downstream consumer. Literal-region protection defined in §[6410.9.5](#agbs-6410-9-5) continues to apply within every region.
+
+#### Rationale (Non-Normative)
+
+The homogeneous-carrier rule was written against single-grammar artifacts and treats a correctly-authored multi-region artifact as noncompliant even when each region's carrier is exactly what the host grammar requires. Enforcing carrier consistency per region rather than per physical file resolves this without weakening the single-grammar case or opening injection paths into data. The executable-code-island carve-out is bounded: it names "explicitly identifiable" and "parsed as source by an established language mechanism" to prevent a reader from treating any dollar-quoted or heredoc-shaped string as a license to inject markers. Rendered template data and opaque payloads remain off-limits because the host runtime treats their content as data rather than as source.
 
 ---
 
@@ -4265,17 +4753,19 @@ See illustrative entry in [Appendix B.5](#agbs-90000-b-5).
 
 ### 6410.13 — Encoding and Character Discipline for Programming-Language Output (MUST)
 
-### Scope
+#### Scope
 
 This subsection applies only to programming-language outputs (including code blocks, emitted source files, configuration languages treated as code, and SCP/TTP marker lines). It does not apply to non-code artifacts such as .docx or .pdf.  
 
-### Rules
+#### Rules
 
 1. Default ASCII-only code output: AIs MUST emit programming-language output using ASCII-only characters by default.
-2. Non-ASCII content in code is opt-in: If non-ASCII characters are required (e.g., localized UI strings or dataset literals), the operator MUST explicitly request non-ASCII output and the AI MUST confine non-ASCII usage to string or data payloads where feasible.
-3. SCP marker lines MUST be ASCII-only: SCP/TTP markers (including carrier + `[ID]` + intent text and all `END` markers) MUST contain ASCII-only characters.  If non-ASCII characters are detected, the AI MUST attempt regeneration using ASCII-only output; if compliance cannot be achieved, execution MUST fail closed in accordance with §[2300](#agbs-2300).
-4. Forbidden characters in code output: AIs MUST NOT emit smart quotes, box-drawing characters, emoji, or invisible/zero-width characters in programming-language output.
+2. Non-ASCII content in code is opt-in: If non-ASCII characters are required (for example, localized UI strings or dataset literals), the operator MUST explicitly request non-ASCII output and the AI MUST confine non-ASCII usage to string or data payloads where feasible.
+3. SCP marker lines MUST be ASCII-only under the default encoding profile: SCP/TTP markers (including the native carrier, the `[ID]` or `END` payload, the intent text, FSDC tag content, and any sentinel) MUST contain ASCII-only characters. Both the native carrier and the payload are subject to this rule; neither is exempt. If non-ASCII characters are detected, the AI MUST attempt regeneration using ASCII-only output; if compliance cannot be achieved, execution MUST fail closed in accordance with §[2300](#agbs-2300).
+4. Forbidden characters in code output: AIs MUST NOT emit smart quotes, box-drawing characters, emoji, or invisible or zero-width characters in programming-language output.
 5. If unexpected non-ASCII characters appear in code output, the AI MUST regenerate the code output using ASCII-only characters.
+6. No-ASCII-carrier fail-closed: If the required native comment grammar for the declared language, dialect, or source format contains no ASCII-compatible carrier at the marker's placement site, the AI MUST state the conflict and fail closed per §[2300](#agbs-2300). AIs MUST NOT silently change the declared language or dialect to one that does offer an ASCII carrier, and MUST NOT emit a non-ASCII marker under the default profile. Resolution requires an explicit operator-approved encoding-profile selection.
+7. Legitimate native non-ASCII glyphs are not PUA: non-ASCII characters that are native-language syntax of the declared grammar (for example, APL U+235D `⍝`) are distinct from Private Use Area characters as governed by §[2850](#agbs-2850). An AI evaluating whether an observed non-ASCII character is PUA MUST determine its Unicode code point and category rather than treating all non-ASCII as PUA. §[2850](#agbs-2850) PUA prohibition applies under every encoding profile, including any future non-ASCII profile; a future profile MUST NOT relax the PUA prohibition.
 
 ---
 
@@ -4300,11 +4790,16 @@ The `(simple)` and `(rich)` parenthetical shorthand MAY be used for informal ref
 
 #### Qualifying Functions
 
+FSDC eligibility MUST be determined from the actual callable present in the artifact, not from the SCP tier name under which a marker sits, not from a hypothetical future export, and not from the name of a convention-bearing factory function.
+
 FSDC MUST be applied to any function or callable unit that meets one or more of the following criteria:
 
-* It is callable from outside its defining module or compilation unit
-* It performs a read from or write to any persistent storage medium
-* It is explicitly designated for FSDC compliance by the governing project specification
+* It is callable from outside its defining module or compilation unit, where "callable from outside" means the host language's actual visibility and invocation surface at the time of authoring. A planned future export does not qualify until the export is actually present.
+* It performs a read from or write to any persistent storage medium, where persistent storage means durable state surviving beyond the current process, including files, databases, networked endpoints, IPC channels, and equivalent surfaces. Transient standard output, in-memory heap allocation, and process-local scratch state are not persistent storage.
+* It is a framework-invoked callable whose invocation contract is explicitly established by the host framework rather than inferred (for example, a documented plugin entry point, a registered handler, a declared service method). A routine language entry point or an internal helper is not automatically a framework-invoked callable merely because a framework exists in the project.
+* It is explicitly designated for FSDC compliance by the governing project specification. A non-callable execution region MAY be designated by project policy; a bare request to apply SCP to an artifact does not constitute such designation.
+
+A Method/Function-tier SCP marker placed on a native declaration, field, selector, query clause, inline operation, or configuration task does not by itself establish FSDC eligibility. Tier choice and FSDC eligibility are separate determinations, as governed by §[6410.1](#agbs-6410-1) and §[6410.1.1](#agbs-6410-1-1) rule 5.
 
 #### Placement (MUST)
 
@@ -4337,7 +4832,7 @@ The `[SCOPE]` line is required for all qualifying functions. The `[OUT-OF-SCOPE]
 # [OUT-OF-SCOPE] retry logic, connection management, logging
 def process_session_record(session_id: str, payload: dict) -> bool:
     ...
-# [-----END 010-----]
+# [-----END [010]-----]
 ```
 
 #### Rationale (Non-Normative)
@@ -4350,15 +4845,15 @@ FSDC addresses a class of code quality failures in which implementations silentl
 
 #### 6410.14.1 — FSDC Contract Block Variant (rich) (MUST)
 
-#### Purpose
+##### Purpose
 
 The FSDC contract block (rich) variant declares a function's full runtime contract as a structured set of tag lines. It surfaces preconditions, postconditions, side effects, and error handling in a form that resists loss during future edits and communicates directly to future AI editors reading the code.
 
-#### Placement (MUST)
+##### Placement (MUST)
 
 Placement rules of §[6410.14](#agbs-6410-14) apply unchanged: the contract block MUST appear immediately inside the method open marker (`[010]`), before any implementation code.
 
-#### Block Structure
+##### Block Structure
 
 The contract block uses the following structure:
 
@@ -4370,7 +4865,7 @@ The contract block uses the following structure:
 # [ERR] <error semantics: what raises, what is caught, what is translated, what is swallowed>
 ```
 
-#### Rules
+##### Rules
 
 1. The `[FSDC]` tag line MUST be present and MUST name the qualifying reason from §[6410.14](#agbs-6410-14) Qualifying Functions.
 2. The `[PRE]`, `[POST]`, `[SIDE]`, and `[ERR]` tag lines MAY be omitted individually when they would fail the anti-slop test of §[6410.14.3](#agbs-6410-14-3).
@@ -4378,7 +4873,7 @@ The contract block uses the following structure:
 4. All tag lines MUST comply with the ASCII-only encoding requirement of §[6410.13](#agbs-6410-13).
 5. Tag content MUST describe behavior, not implementation detail, and SHOULD be verifiable without executing the function.
 
-#### Example (Python)
+##### Example (Python)
 
 ```python
 # [020] Function intent: persist a global memory via the memory service
@@ -4392,7 +4887,7 @@ async def _execute_remember(client: httpx.AsyncClient, content: str) -> str:
 # [-----END [020]-----]
 ```
 
-#### Rationale (Non-Normative)
+##### Rationale (Non-Normative)
 
 The contract block variant emerged empirically in projects using FSDC where scope declarations alone lost too much runtime context between edit sessions. By making preconditions, side effects, and error semantics tag-addressable, the contract block becomes durable inline documentation that survives refactoring.
 
@@ -4402,29 +4897,29 @@ The contract block variant emerged empirically in projects using FSDC where scop
 
 #### 6410.14.2 — FSDC Variant Selection (MUST)
 
-#### Purpose
+##### Purpose
 
 This subsection defines when a qualifying function SHOULD use the FSDC scope declaration (simple) variant versus the FSDC contract block (rich) variant.
 
-#### Default (MUST)
+##### Default (MUST)
 
 The FSDC scope declaration (simple) variant is the DEFAULT for qualifying functions. In the absence of an explicit trigger listed below, AIs MUST use the scope declaration variant.
 
-#### Contract Block Triggers (SHOULD)
+##### Contract Block Triggers (SHOULD)
 
 AIs SHOULD use the FSDC contract block (rich) variant when at least one of the following structural conditions holds:
 
-1. **Persistent I/O with non-trivial semantics** — the function performs reads or writes to persistent storage, network endpoints, IPC channels, or the file system in a way whose semantics (which endpoint, what row shape, what secondary effects propagate) are not evident from the signature.
-2. **Orchestrator-driven lifecycle** — the function is invoked by an external orchestrator (plugin registry, framework hook, service manager, dependency injector) whose invocation contract with the function is convention-based rather than type-enforced.
-3. **State-mutation-as-contract** — the function's substantive behavior is mutation of module-level, class-level, or singleton state, such that the mutation itself IS the contract rather than a side effect of some other purpose.
-4. **Non-trivial error semantics** — the function's error handling policy differs from the language default in ways worth surfacing: fail-open pass-throughs, translated user-facing errors, deliberately swallowed exceptions, fail-closed guards.
+1. **Persistent I/O with non-trivial semantics** — the function performs reads or writes to persistent storage, network endpoints, IPC channels, or the file system in a way whose semantics (which endpoint, what row shape, what secondary effects propagate) are not evident from the signature. Transient standard output, in-memory heap allocation, and process-local scratch state are not persistent storage and do not by themselves satisfy this trigger, even when they have observable effects.
+2. **Orchestrator-driven lifecycle** — the function is invoked by an external orchestrator (plugin registry, framework hook, service manager, dependency injector) whose invocation contract with the function is convention-based rather than type-enforced, AND the host framework explicitly establishes that contract as a convention of its own. The mere presence of a framework in the project, or of a conventionally-named function (`on_*`, `handle_*`, `setUp`, `tearDown`), is insufficient; the framework must document or otherwise establish the invocation contract.
+3. **State-mutation-as-contract** — the function's substantive behavior is mutation of module-level state, class-level state, or singleton state, such that the mutation itself IS the contract rather than a side effect of some other purpose. Mutation confined to the instance's own fields (`self.*`, `this.*`) is instance-local state and is not a trigger under this clause; module-level, class-level, and singleton state are shared state and ARE triggers regardless of whether the `[SCOPE]` line already names them.
+4. **Non-trivial error semantics** — the function's error handling policy differs from the language default in ways worth surfacing: fail-open pass-throughs, translated user-facing errors, deliberately swallowed exceptions, fail-closed guards. A function whose only error behavior is propagating the language default does not satisfy this trigger.
 5. **Durable inline context requirement** — the function is a known site of a deferred fix, unresolved bug, cross-file design concern, or other context that must persist through future edits at the exact location a future editor would first look.
 
-#### Prohibited Escalation
+##### Prohibited Escalation
 
 AIs MUST NOT use the contract block variant solely to appear thorough or to satisfy stylistic uniformity. If none of the triggers above hold, the scope declaration variant is correct.
 
-#### Rationale (Non-Normative)
+##### Rationale (Non-Normative)
 
 The scope declaration variant is sufficient for the majority of qualifying functions. The contract block variant carries higher maintenance cost and greater surface area for content drift. Restricting its use to structurally warranted cases preserves its signal value.
 
@@ -4434,11 +4929,11 @@ The scope declaration variant is sufficient for the majority of qualifying funct
 
 #### 6410.14.3 — FSDC Anti-Slop Discipline (MUST)
 
-#### Purpose
+##### Purpose
 
 FSDC blocks exist to force justification of code presence and behavior atop the structural scaffolding SCP provides. Content that fails to justify — filler prose, restatement of the signature, decorative tag lines — undermines FSDC's purpose and constitutes non-compliant slop. This subsection establishes the anti-slop test for both variants.
 
-#### The Anti-Slop Test (MUST)
+##### The Anti-Slop Test (MUST)
 
 Every tag line in an FSDC block, regardless of variant, MUST satisfy at least one of the following:
 
@@ -4447,11 +4942,17 @@ Every tag line in an FSDC block, regardless of variant, MUST satisfy at least on
 
 Tag lines that satisfy neither criterion MUST be removed.
 
-#### Note Folding (MUST)
+##### Note Folding (MUST)
 
 Inline notes (deferred-bug pointers, cross-reference context, architectural caveats) MUST be folded into the most-appropriate existing FSDC tag rather than appearing as standalone comment lines adjacent to the FSDC block. Standalone `# NOTE:` comments that duplicate or extend FSDC content MUST be treated as non-compliant.
 
-#### Applicability
+##### Family Mixing Prohibition (MUST)
+
+The scope declaration (simple) and contract block (rich) variants are mutually exclusive within a single FSDC block per §[6410.14](#agbs-6410-14) Variants. A `[SCOPE]` or `[OUT-OF-SCOPE]` line MUST NOT appear in the same FSDC block as any of `[FSDC]`, `[PRE]`, `[POST]`, `[SIDE]`, or `[ERR]`; no rich tag line MUST appear in a block whose declared variant is the scope declaration.
+
+Where the content of a `[SCOPE]` line would otherwise motivate a sibling `[SIDE]` or `[ERR]` tag to clarify a side effect or an error policy, the AI MUST either (a) fold the clarifying content into the `[SCOPE]` line itself, or (b) escalate the entire block to the contract block (rich) variant under §[6410.14.2](#agbs-6410-14-2) and move the content to the appropriate rich tag. Mixing a simple-variant `[SCOPE]` line with a rich-variant tag is a family-mixing violation and is rejected.
+
+##### Applicability
 
 The anti-slop test applies uniformly to:
 
@@ -4460,7 +4961,7 @@ The anti-slop test applies uniformly to:
 
 Compliance with the anti-slop test is enforceable under §[6410.14](#agbs-6410-14) rule 1.
 
-#### Rationale (Non-Normative)
+##### Rationale (Non-Normative)
 
 FSDC was introduced in response to a class of code quality failures in which AI-generated implementations produced verbose, self-restating, or filler commentary alongside SCP structural markers. The anti-slop test enforces the principle that comment structure only earns its place if it carries information the code alone does not.
 
@@ -4470,18 +4971,18 @@ FSDC was introduced in response to a class of code quality failures in which AI-
 
 #### 6410.14.4 — When FSDC Does Not Apply (SHOULD)
 
-#### Purpose
+##### Purpose
 
 Some files legitimately have no qualifying callables. This subsection makes explicit that FSDC-absence in such files is a valid state, not a compliance gap, and prohibits synthesis of qualifying callables purely to satisfy FSDC.
 
-#### Rules
+##### Rules
 
 1. A file whose contents consist entirely of non-callable declarations (data classes with only field declarations, Pydantic models, constant definitions, type aliases, DSL configuration blocks) has no FSDC obligation.
-2. AIs MUST NOT invent, extract, or refactor code into new callables solely to create surface area for FSDC blocks. This constitutes synthetic compliance and violates the anti-slop discipline of §[6410.14.3](#agbs-6410-14-3).
+2. AIs MUST NOT invent, extract, or refactor code into new callables solely to create surface area for FSDC blocks, and MUST NOT synthesize enclosing Subsystem/Class or wrapper Method/Function tiers solely to populate SCP scaffolding. Either form constitutes synthetic compliance and violates the anti-slop discipline of §[6410.14.3](#agbs-6410-14-3) and the no-artificial-tier rule of §[6410.1.1](#agbs-6410-1-1).
 3. Files without qualifying callables MAY still carry SCP markers (beacon, subsystem, local block) per §[6410.1](#agbs-6410-1). SCP compliance is independent of FSDC applicability.
 4. If a file initially has no qualifying callables but later gains one through legitimate design evolution, FSDC MUST be applied to the new callable at the time of introduction.
 
-#### Rationale (Non-Normative)
+##### Rationale (Non-Normative)
 
 This mirrors §[6410.1.1](#agbs-6410-1-1) rule 3, which prohibits artificial tier creation solely to satisfy tier expectations in declarative and DSL formats. The same principle applies to FSDC: convention adoption is not a mandate to reshape code that legitimately lacks the qualifying structure.
 
@@ -4491,11 +4992,11 @@ This mirrors §[6410.1.1](#agbs-6410-1-1) rule 3, which prohibits artificial tie
 
 #### 6410.14.5 — Constructor and Initializer Scope (MUST)
 
-#### Purpose
+##### Purpose
 
-This subsection resolves the application of FSDC to constructors and initializers: language-level callables invoked implicitly during object construction, including Python `__init__`, C++ / C# / Java / Swift constructors, Kotlin `init` blocks, Rust `new` conventions, Go `New*` factory functions, and equivalent forms in other languages. Constructors satisfy the §[6410.14](#agbs-6410-14) "callable from outside the defining module or compilation unit" criterion by construction, since object instantiation reaches them. Applying FSDC uniformly to every constructor on that basis alone produces slop in the dominant case of field-assignment-only constructors, violating the §[6410.14.3](#agbs-6410-14-3) anti-slop discipline. This subsection defines the boundary.
+This subsection resolves the application of FSDC to constructors and initializers: language-level callables invoked implicitly during object construction, including Python `__init__`, C++ / C# / Java / Swift / Objective-C constructors, Kotlin `init` blocks, and equivalent language-level forms in other languages. Constructors satisfy the §[6410.14](#agbs-6410-14) "callable from outside the defining module or compilation unit" criterion by construction, since object instantiation reaches them. Applying FSDC uniformly to every constructor on that basis alone produces slop in the dominant case of field-assignment-only constructors, violating the §[6410.14.3](#agbs-6410-14-3) anti-slop discipline. This subsection defines the boundary.
 
-#### Default: Trivial Constructors Do Not Qualify (MUST)
+##### Default: Trivial Constructors Do Not Qualify (MUST)
 
 A constructor or initializer is treated as non-qualifying for FSDC when its body performs only one or more of the following:
 
@@ -4508,7 +5009,7 @@ Trivial constructors MUST NOT carry FSDC. Adding `[SCOPE]`, `[FSDC]`, or any oth
 
 This default applies regardless of the constructor's visibility, its callability from outside the defining module, or the §[6410.14](#agbs-6410-14) qualifying-criterion list. The anti-slop discipline governs here, not the callability criterion alone.
 
-#### Qualifying Thresholds (MUST)
+##### Qualifying Thresholds (MUST)
 
 A constructor or initializer regains FSDC qualification when its body performs any one or more of the following:
 
@@ -4521,24 +5022,48 @@ A constructor or initializer regains FSDC qualification when its body performs a
 
 A constructor meeting one or more of these thresholds MUST carry FSDC per §[6410.14](#agbs-6410-14). Variant selection follows §[6410.14.2](#agbs-6410-14-2): the scope declaration (simple) variant by default; the contract block (rich) variant where structurally warranted.
 
-#### Placement
+##### Placement
 
 When a constructor carries FSDC, the block MUST appear immediately inside the method open marker (per §[6410.14](#agbs-6410-14) placement rule) and before any implementation code. Constructor-specific placement does not deviate from the general §6410.14 rule.
 
-#### Scope of This Subsection
+##### Scope of This Subsection
 
 This subsection covers constructors and initializers invoked during object construction. It does NOT cover:
 
-- Factory methods and factory functions whose names and bodies do not fit the language's construction convention (for example, a Python classmethod `from_config` or a Go `NewProcessor` function). Those qualify under the normal §[6410.14](#agbs-6410-14) criteria and do not benefit from the trivial-constructor exclusion; most factories perform exactly the kinds of work (parsing, validation, resource acquisition) that the qualifying thresholds above enumerate, so they usually qualify for FSDC.
+- Factory methods and factory functions invoked as ordinary callables rather than through the language's implicit construction mechanism. This includes Python classmethods such as `from_config`, Go `New*` factory functions (for example `NewProcessor`), Rust `new` associated functions, Lua `.new` table-method factories, and equivalent forms named by community convention in other languages. Factories qualify under the normal §[6410.14](#agbs-6410-14) criteria, do not benefit from the trivial-constructor exclusion regardless of the name they carry, and typically qualify for FSDC because they perform exactly the kinds of work (parsing, validation, resource acquisition) that the qualifying thresholds above enumerate. The name of a factory (`new`, `create`, `init`, `make`, or any other) is not by itself decisive; the test is whether the host language's construction mechanism invokes it implicitly or whether code calls it as an ordinary function.
 - Builder patterns and fluent interfaces whose intermediate methods are ordinary callables; those qualify under §[6410.14](#agbs-6410-14) as normal.
 - Destructors, finalizers, and `__del__` methods; those are outside the construction surface and governed separately under §[6410.14](#agbs-6410-14) as any other callable.
 - Metaclass `__init_subclass__`, `__new__`, and similar construction-protocol hooks; those are typically substantive enough to qualify under the general §6410.14 criteria and do not benefit from the trivial-constructor exclusion.
 
-#### Rationale (Non-Normative)
+##### Rationale (Non-Normative)
 
 The FSDC design in §[6410.14](#agbs-6410-14) through §[6410.14.4](#agbs-6410-14-4) is anchored on the §[6410.14.3](#agbs-6410-14-3) anti-slop test: tag lines earn their place only when they carry information the code alone does not convey. Field-assignment constructors convey everything through the signature and the trivially-shaped body; a mandatory `[SCOPE]` line on each one would restate what is visible and would train future FSDC readers to skim rather than read. The §[6410.14](#agbs-6410-14) callability criterion was written with substantive callables in mind (public functions, public methods), not with the construction surface of every class. Resolving the boundary at the trivial / substantive line, rather than at the construction / non-construction line, preserves FSDC's signal value in the places it matters.
 
 This subsection parallels §[6410.14.4](#agbs-6410-14-4) in spirit: §6410.14.4 declares that files with no qualifying callables carry no FSDC obligation and that AIs MUST NOT synthesize callables to create one; §6410.14.5 declares that trivial constructors do not qualify and that AIs MUST NOT decorate them with FSDC to satisfy a surface reading of §[6410.14](#agbs-6410-14) callability. The anti-slop discipline of §[6410.14.3](#agbs-6410-14-3) is the governing principle in both cases.
+
+---
+
+<a id="agbs-6410-14-6"></a>
+
+#### 6410.14.6 — FSDC Ownership Across Separated Declaration and Implementation (MUST)
+
+##### Scope
+
+This subsection applies to any qualifying callable whose source is expressed as a declaration site and a separately located implementation site per §[6410.7.2](#agbs-6410-7-2). Examples include PL/SQL package functions and procedures with specifications in the package spec and bodies in the package body, Ada and SPARK subprograms with specifications and bodies, ABAP class methods with definition and implementation sections, Delphi routines with interface and implementation declarations, Objective-C methods with `.h` declarations and `.m` implementations, and C/C++ functions with header prototypes and translation-unit bodies.
+
+##### Rule
+
+A qualifying callable MUST carry FSDC on exactly one designated owner interval. The owner interval is normally the implementation site, where behavior can be verified against the FSDC contract. Project policy MAY expressly designate the declaration site as the owner instead; such a designation MUST be stated in the governing project specification.
+
+The non-owner site MAY reference the owner interval but MUST NOT duplicate FSDC content in a form that could diverge from the owner. Referencing is informational and MUST NOT create a second FSDC contract for the same callable.
+
+##### Rules for Modifications
+
+Modifications that affect both the declaration site and the implementation site MUST use independently evidenced TTP targets per §[6410.5.1](#agbs-6410-5-1). Each site is a separate TTP target under §[6540](#agbs-6540); a single modification proposal MUST cite each site explicitly rather than relying on a shared identifier.
+
+##### Rationale (Non-Normative)
+
+Duplicating an FSDC contract across two sites creates a forward-drift risk: the two copies can diverge, and a reader cannot tell which copy is authoritative. Assigning ownership to exactly one site, normally the site where behavior can be verified, removes the ambiguity without forcing a per-language choice. The informational-reference carve-out preserves the human-readability benefit of knowing that a contract exists at the declaration site without granting the reference the status of a second contract.
 
 ---
 
@@ -4643,8 +5168,10 @@ file/path.py/[tier]/[subtier]/...
 
 Rules:
 
-- Paths must uniquely identify targets.
-- Ambiguous paths MUST fail closed per ABCL requirements defined in Section §[2300](#agbs-2300).
+- Paths MUST uniquely identify targets. A path that resolves to zero targets or to more than one target MUST fail closed per §[2300](#agbs-2300).
+- Paths MUST represent every enclosing SCP marker in source order, including every nested local parent. Resolving a target by identifier token alone or by any proper subset of the enclosing marker chain is prohibited.
+- A new beacon resets the sub-tier scope chain (§[6410.4](#agbs-6410-4)). TTP paths therefore address each beacon's contents independently; non-beacon scopes MUST NOT cross a beacon boundary.
+- Allocation of identifiers to opening markers (§[6410.4](#agbs-6410-4)) and structural containment addressed by TTP paths are distinct concepts. TTP paths address containment; two blocks sharing an identifier under different parent chains are distinguished by their full path, not by the identifier.
 
 ---
 
@@ -4681,6 +5208,8 @@ Multiple modifications must:
 - Preserve determinism.
 - Avoid unintended scope expansion.
 
+A modification that affects both a declaration site and a separately located implementation site per §[6410.7.2](#agbs-6410-7-2) constitutes a multi-target operation. Each site MUST be cited as its own TTP target under §[6410.5.1](#agbs-6410-5-1); a single identifier or combined address is not sufficient even when the two sites share a numeric identifier.
+
 ---
 
 <a id="agbs-6550"></a>
@@ -4689,11 +5218,13 @@ Multiple modifications must:
 
 After modification:
 
-- SCP integrity must remain valid; if validation fails after attempted correction, execution MUST fail closed in accordance with Section §[2300](#agbs-2300).
-- Sub-tier identifier sequencing MUST comply with §[6410.4](#agbs-6410-4) Sub-Tier ID Scheme; the first identifier in any sub-tier scope MUST be the tier's canonical initial slot.
-- Closure markers must remain correct.
-- Execution MUST comply with Section §[2400](#agbs-2400) Deterministic Interpretation Requirement.
-- Target region must reflect intended change only.
+- SCP integrity MUST remain valid; if validation fails after attempted correction, execution MUST fail closed in accordance with §[2300](#agbs-2300).
+- Sub-tier identifier sequencing MUST comply with §[6410.4](#agbs-6410-4) Sub-Tier ID Scheme; the first identifier in every sub-tier scope, including every newly opened nested local scope, MUST be the tier's canonical initial slot.
+- Closure markers MUST remain correct and MUST be properly nested (last opened, first closed), with no crossing or interleaving of non-beacon intervals.
+- Every non-beacon SCP opening MUST close before the next beacon opens or before EOF. Unclosed non-beacon scopes at a beacon boundary or at EOF constitute a validation failure.
+- Every full TTP path in the artifact MUST resolve to exactly one target. Duplicate full paths and overlapping non-nested intervals constitute validation failures.
+- Execution MUST comply with §[2400](#agbs-2400) Deterministic Interpretation Requirement.
+- Target region MUST reflect intended change only.
 
 ---
 

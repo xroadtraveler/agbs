@@ -3,7 +3,7 @@
 AGBS is an open governance protocol for AI assistant behavior. It specifies normative requirements for how AI assistants should behave across session boundaries, how their outputs should be structured for auditability, and how governance-relevant state (decisions, attestations, supersessions) persists as hash-verified artifacts called **pitons**. Two overlays compose on top: UKOS for personal / consumer contexts, EKOS for enterprise contexts.
 
 **License:** Apache 2.0
-**Status:** v1.0.0 stable (first released 2026-12-13)
+**Status:** AGBS v1.1.0 stable (2026-12-30); UKOS v1.0.0 and EKOS v1.0.0 (2026-12-13)
 **Spec:** [`agbs.md`](agbs.md) · [`ukos.md`](ukos.md) · [`ekos.md`](ekos.md) | **Stability:** [`VERSIONING.md`](VERSIONING.md) | **Changelog:** [`CHANGELOG.md`](CHANGELOG.md)
 
 ## What is AGBS?
@@ -78,7 +78,7 @@ AGBS, UKOS, and EKOS are at **v1.0.0 stable**, first released 2026-12-13.
 
 | Protocol | Version | Canonical mint                              |
 | -------- | ------- | ------------------------------------------- |
-| AGBS     | v1.0.0  | `AGBS_v1.0.0_Piton__2026-12-11_155012-0800` |
+| AGBS     | v1.1.0  | `AGBS_v1.1.0_Piton__2026-12-30_191752-0800` |
 | UKOS     | v1.0.0  | `UKOS_v1.0.0_Piton__2026-11-29_184458-0800` |
 | EKOS     | v1.0.0  | `EKOS_v1.0.0_Piton__2026-11-29_184712-0800` |
 

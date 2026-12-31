@@ -1,0 +1,40 @@
+{
+  "schema": "agbs.persistence.manifest",
+  "schema_version": "1.0.0",
+  "artifact": {
+    "filename": "AGBS_v1.1.0_Piton__2026-12-30_191752-0800.md",
+    "classification": "Canonical Persistence Artifact (Piton)",
+    "protocol": "AI Governance & Behavior Standards (AGBS)",
+    "protocol_version": "v1.1.0",
+    "encoding": "UTF-8",
+    "newline": "LF",
+    "byte_count": 402036,
+    "line_count": 8363,
+    "sha256": "sha256:3267f595d861cc60fc893efcdcc278a9efa6bd8c8890d2fe73603929b0e2f63f"
+  },
+  "canonization": {
+    "timestamp_local": "2026-12-30 19:17:52 GMT-0800",
+    "timestamp_utc": "2026-12-31T03:17:52Z",
+    "timezone": "America/Los_Angeles",
+    "utc_offset": "-0800"
+  },
+  "tooling": {
+    "generator": "AGBS Tier 2 canonizer (AI-orchestrated Python runtime per \u00a74106; header-scoped title-block updates per \u00a74408.1.1)",
+    "mint_authority_provider": "OS clock (sandbox) + fixed America/Los_Angeles offset -0800 for December",
+    "pipeline_reference": "AGBS v1.1.0 \u00a74408.1 (steps 1-6); \u00a74409 timestamp alignment verified pre-emission",
+    "hash_algorithm": "sha256",
+    "byte_source": "final emitted artifact bytes"
+  },
+  "supersedes": {
+    "filename": "AGBS_v1.0.0_Piton__2026-12-11_155012-0800.md",
+    "sha256": "sha256:eabb0af0e512212a1b2e89b5815a1244c48e2e0c35e4aedbf9f8f69ce4954d87",
+    "note": "v1.1.0 mint carrying \u00a76000 revisions from the 2026-12-28 SCP cross-language test meta-analysis (edits A.1 through A.9 and A.10 example repair, plus Wave 4 new reference example subsections \u00a76410.10.2 through \u00a76410.10.6). Normative content outside \u00a76000 unchanged byte-exact from the v1.0.0 mint except for title-block field updates per \u00a74408.1.1 and a document-wide heading-nesting consistency pass by the steward."
+  },
+  "notes": [
+    "AGBS v1.1.0 Stable canonical mint. Supersedes v1.0.0 (2026-12-11_155012-0800).",
+    "Content changes concentrated in \u00a76000 (Software Collaboration Protocols): rules governing identifier allocation and TTP addressing (A.1), closure discipline (A.2), carrier grammar validity (A.3), XML-safe marker payloads (A.4 new \u00a76410.2.2), mixed-language and executable-code-island regions (A.5 new \u00a76410.12.1), tier semantics and scaffold minimum (A.6), separated declaration/implementation targeting (A.7 new \u00a76410.7.2 and \u00a76410.14.6), FSDC eligibility and constructor boundary (A.8), encoding and no-comment-language handling (A.9), and the \u00a76410.10.1 Python reference example repair under the strict immediate-parent nested-local allocation rule (A.10). Wave 4 adds five new reference examples \u00a76410.10.2 through \u00a76410.10.6.",
+    "Steward also applied a document-wide heading-nesting consistency pass (Scope / Rule / Rationale sub-blocks nested one level below their parent subsection).",
+    "RolePack regeneration from this canonical pair is a separate downstream artifact release, not bundled with this mint.",
+    "\u00a74409 timestamp alignment verified pre-emission: filename offset suffix, canonical_timestamp_local, canonical_timestamp_utc, utc_offset in title block, and manifest canonization.timestamp_local/timestamp_utc/utc_offset all trace to the same latched MTE."
+  ]
+}
