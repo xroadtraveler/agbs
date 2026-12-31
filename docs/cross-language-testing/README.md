@@ -95,7 +95,7 @@ completed/
   <SUITE>/
     <YYYY-MM-DD>__<SPEC-VERSION>__<AI-MODEL>/
       README.md
-      AGBS_<SUITE>_Cross-Language_Test_Suite__v<x.y.z>.md
+      Test_Report.md                   (the filled-in template; the template version is recorded inside the file's header, not in its filename)
       Meta-Analysis_Report.md          (optional; include when the meta-analysis output is long enough that pasting it into §8 of the filled template would make the template unreadable)
       Summary.md                       (optional but recommended; one-page consolidated writeup of the run)
 ```
@@ -117,19 +117,19 @@ completed/
   SCP/
     2026-12-21__AGBS-v1.0.0__GPT-5.2/
       README.md
-      AGBS_SCP_Cross-Language_Test_Suite__v0.1.2.md
+      Test_Report.md
 
     2026-12-22__CodingRolePack-v1.0.0__Claude-Opus-4.7__MainOnly/
       README.md
-      AGBS_SCP_Cross-Language_Test_Suite__v0.1.2.md
+      Test_Report.md
 
   TTP/
     2026-12-23__AGBS-v1.0.0__Gemini-2.5-Pro/
       README.md
-      AGBS_TTP_Cross-Language_Test_Suite__v0.1.0.md
+      Test_Report.md
 ```
 
-The template version in the filename reflects which version of the template was filled in; the directory name reflects what the test was run against.
+The directory name reflects what the test was run against; the filled template's own header records which template version was filled in.
 
 ---
 
