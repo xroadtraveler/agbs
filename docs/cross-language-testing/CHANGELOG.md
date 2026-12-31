@@ -21,6 +21,16 @@ For template-specific version history, see:
 
 ## Version History
 
+### README — v0.1.4 — 2026-12-30
+
+Updated `README.md` to document the expanded completed-test file set that a per-run contribution may include. Specific changes:
+
+- Bumped README version from v0.1.3 to v0.1.4.
+- "Naming Convention for Completed Tests" directory-structure block updated to show two optional additional files: `Meta-Analysis_Report.md` (for meta-analysis output carried as a standalone file when inlining would bloat the filled template) and `Summary.md` (a one-page consolidated writeup).
+- "Per-Run README" section's opening paragraph expanded with short descriptions of what Meta-Analysis_Report.md and Summary.md contain and when operators should include each. The Per-Run README template itself is unchanged.
+- "How to Run a Test" step 4 expanded with a one-line session-isolation reminder and a pointer to the template's §1 step 5 where the full rule and rationale live. Keeps the directory README from duplicating the full rule while ensuring operators who skim the README see the isolation requirement.
+- No changes to "Contributing", "Change History", or "Related Resources".
+
 ### Directory event — 2026-12-28
 
 **Added `templates/archive/` subdirectory with suite-grouped subdirs (`archive/SCP/` and `archive/TTP/`) for superseded test suite template versions.**

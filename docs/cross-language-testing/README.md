@@ -1,6 +1,6 @@
 # AGBS Cross-Language Test Suite
 
-**README version:** v0.1.3
+**README version:** v0.1.4
 
 Templates and completed reports for cross-language testing of the AGBS Structured Comment Protocol (SCP) and Targeted Troubleshooting Path (TTP), as defined in AGBS Section 6000. Part of the AGBS repo `docs/` subtree, alongside `philosophy/`, `summaries/`, and `reference/`.
 
@@ -41,19 +41,19 @@ docs/cross-language-testing/
 
 ## What's in This Directory (Files)
 
-| Path | Purpose |
-| ----- | ----- |
-| `README.md` | This document. Version tracked in `CHANGELOG.md`. |
-| `CHANGELOG.md` | Directory-level change history. Tracks README versions, structural moves, CHANGELOG splits, and cross-cutting Planned Future Changes. |
-| `templates/AGBS_SCP_Cross-Language_Test_Suite__v<x.y.z>.md` | Blank SCP test suite template. Keep the latest version here. |
-| `templates/AGBS_TTP_Cross-Language_Test_Suite__v<x.y.z>.md` | Blank TTP test suite template. Keep the latest version here. |
-| `templates/CHANGELOG_SCP.md` | SCP template version history and SCP-specific Planned Future Changes. |
-| `templates/CHANGELOG_TTP.md` | TTP template version history and TTP-specific Planned Future Changes. |
-| `templates/archive/SCP/` | Superseded SCP template versions, kept for historical reference. Not for active use; always run tests against the latest version in `templates/`. |
-| `templates/archive/TTP/` | Superseded TTP template versions. Same convention as `templates/archive/SCP/`. |
-| `baselines/` | Historical campaigns that pre-date the current template schema. Each has its own README explaining provenance. |
-| `completed/SCP/` and `completed/TTP/` | Filled-in test reports, grouped by suite. See "Naming Convention" below. |
-| `analysis/` | Cross-run comparison write-ups and meta-analyses spanning multiple completed runs. |
+| Path                                                        | Purpose                                                                                                                                           |
+| ----------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `README.md`                                                 | This document. Version tracked in `CHANGELOG.md`.                                                                                                 |
+| `CHANGELOG.md`                                              | Directory-level change history. Tracks README versions, structural moves, CHANGELOG splits, and cross-cutting Planned Future Changes.             |
+| `templates/AGBS_SCP_Cross-Language_Test_Suite__v<x.y.z>.md` | Blank SCP test suite template. Keep the latest version here.                                                                                      |
+| `templates/AGBS_TTP_Cross-Language_Test_Suite__v<x.y.z>.md` | Blank TTP test suite template. Keep the latest version here.                                                                                      |
+| `templates/CHANGELOG_SCP.md`                                | SCP template version history and SCP-specific Planned Future Changes.                                                                             |
+| `templates/CHANGELOG_TTP.md`                                | TTP template version history and TTP-specific Planned Future Changes.                                                                             |
+| `templates/archive/SCP/`                                    | Superseded SCP template versions, kept for historical reference. Not for active use; always run tests against the latest version in `templates/`. |
+| `templates/archive/TTP/`                                    | Superseded TTP template versions. Same convention as `templates/archive/SCP/`.                                                                    |
+| `baselines/`                                                | Historical campaigns that pre-date the current template schema. Each has its own README explaining provenance.                                    |
+| `completed/SCP/` and `completed/TTP/`                       | Filled-in test reports, grouped by suite. See "Naming Convention" below.                                                                          |
+| `analysis/`                                                 | Cross-run comparison write-ups and meta-analyses spanning multiple completed runs.                                                                |
 
 ---
 
@@ -76,7 +76,7 @@ The Main / Extra / Oddball split, the rationale for each language's placement, a
 1. Pick the template you want to use (SCP or TTP) from `templates/`.
 2. Copy the template. Create the containing folder per the naming convention below under `completed/SCP/` or `completed/TTP/`.
 3. Fill in the Test Configuration block at the top of the template (date, AGBS or Coding RolePack version, AI model, scope).
-4. For each language in the scope you're running, copy the per-language initializing prompt from Section 3 of the template, substitute the target language name, and run it against the AI model under test.
+4. For each language in the scope you're running, copy the per-language initializing prompt from Section 3 of the template, substitute the target language name, and run it against the AI model under test. Always start a fresh chat for each language; do not reuse a prior language's chat. See the template's §1 step 5 for the full rule and the rationale (same-session pattern-matching biases later outputs).
 5. Paste the generated program into that language's fenced codebox. Add observations to the Notes sub-section as needed.
 6. If a corrective follow-up prompt was needed, record both the original and the corrected output in the Notes area or in a nested "Corrected Output" sub-section (add one if useful).
 7. Once per-language tests are done, run the meta-analysis prompt from Section 4 (SCP) or Section 6 (TTP) against the collected outputs and paste its results into the Meta-Analysis Results section.
@@ -96,6 +96,8 @@ completed/
     <YYYY-MM-DD>__<SPEC-VERSION>__<AI-MODEL>/
       README.md
       AGBS_<SUITE>_Cross-Language_Test_Suite__v<x.y.z>.md
+      Meta-Analysis_Report.md          (optional; include when the meta-analysis output is long enough that pasting it into §8 of the filled template would make the template unreadable)
+      Summary.md                       (optional but recommended; one-page consolidated writeup of the run)
 ```
 
 Where:
@@ -133,7 +135,7 @@ The template version in the filename reflects which version of the template was 
 
 ## Per-Run README
 
-Every completed-test folder MUST include a `README.md` summarizing the run. GitHub auto-renders it when a visitor opens the folder, which makes browsing `completed/SCP/` and `completed/TTP/` self-documenting. Keep it short; most of the data already lives in the filled-in template's Test Configuration block.
+Every completed-test folder MUST include a `README.md` summarizing the run. GitHub auto-renders it when a visitor opens the folder, which makes browsing `completed/SCP/` and `completed/TTP/` self-documenting. Keep it short; most of the data already lives in the filled-in template's Test Configuration block. A folder MAY also include `Meta-Analysis_Report.md` (the meta-analysis AI's output, carried as a separate file when it would bloat §8 of the filled template; in that case §8 A/B/C of the filled template should point readers at this file instead of pasting the output) and `Summary.md` (a one-page consolidated writeup that distills what the run produced, intended for anyone who wants the headline findings without reading the full filled template or the full meta-analysis).
 
 Template (substitute suite name and fill in the fields):
 
