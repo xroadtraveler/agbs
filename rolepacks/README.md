@@ -12,20 +12,24 @@ Each RolePack lives in its own subdirectory with the pack file and a per-pack RE
 
 ```
 rolepacks/
-├── README.md                    (this file)
-├── DEPENDENCIES.md              (AGBS-section-to-RolePack mapping for maintainers)
-├── kernel/
-├── canonization/   ┐
-├── reconstruction/ ┴── (or combined under persistence/)
-├── testing/
-├── attestation/
-├── coding/
-├── code-critique/
-├── git-workflow/
-├── software-intake/
-├── project-scaffold/
-├── incremental-build/
-└── agentic-action-guard/
+├── README.md                              (this file)
+├── DEPENDENCIES.md                        (AGBS-section-to-RolePack mapping)
+├── foundation/
+│   └── agbs-kernel/
+├── persistence/
+│   └── agbs-canonization-reconstruction/  (Canonization + Reconstruction, shared README)
+├── conformance/
+│   ├── agbs-attestation/
+│   └── agbs-testing/
+├── software-dev/
+│   ├── agbs-code-critique/
+│   ├── agbs-coding/
+│   ├── git-workflow/
+│   ├── incremental-build/
+│   ├── project-scaffold/
+│   └── software-intake/
+└── safety/
+    └── agbs-agentic-action-guard/
 ```
 
 Each per-pack README explains what that pack covers, when to load it, what to pair it with, and the posture it installs.
@@ -50,30 +54,30 @@ Families are organizational groupings. A pack lives in exactly one family. Loadi
 
 ### Foundation
 
-- **Kernel** — the always-active base layer. Carries the Section 2000 behavioral anchors (fail-closed, deterministic interpretation, content-claim grounding, capability detection, intake completeness) and the Section 1000 principles (minimal scope expansion, artifact-first authority, sensitivity classification, MVM, DFP). Every specialized AGBS pack layers on top of this. See `kernel/README.md`.
+- **Kernel** — the always-active base layer. Carries the Section 2000 behavioral anchors (fail-closed, deterministic interpretation, content-claim grounding, capability detection, intake completeness) and the Section 1000 principles (minimal scope expansion, artifact-first authority, sensitivity classification, MVM, DFP). Every specialized AGBS pack layers on top of this. See `foundation/agbs-kernel/README.md`.
 
 ### Persistence
 
-- **Canonization** — the mint side of the Persistence Artifact Protocol (§4000). Composing a canonical artifact, running the §4408.1 pipeline, emitting the paired manifest, passing the preflight gate. See `canonization/README.md` (or `persistence/README.md` if combined with Reconstruction).
-- **Reconstruction** — the read side. Accepting a piton for consumption, verifying against its paired manifest, rehydrating session state, detecting drift, reconstructing when drift is found. See `reconstruction/README.md` (or `persistence/README.md` if combined).
+- **Canonization** — the mint side of the Persistence Artifact Protocol (§4000). Composing a canonical artifact, running the §4408.1 pipeline, emitting the paired manifest, passing the preflight gate. Shares a directory and README with Reconstruction. See `persistence/agbs-canonization-reconstruction/README.md`.
+- **Reconstruction** — the read side. Accepting a piton for consumption, verifying against its paired manifest, rehydrating session state, detecting drift, reconstructing when drift is found. Shares a directory and README with Canonization. See `persistence/agbs-canonization-reconstruction/README.md`.
 
 ### Conformance
 
-- **Testing** — §7000 test mechanics: defining test cases, clean-session execution, PASS / FAIL / UNVERIFIABLE evaluation, regression and drift-detection discipline. See `testing/README.md`.
-- **Attestation** — §8800 Attestation Piton (ATP) minting and verification. Declaring conformance claims against a specific AGBS canonical version, verifying those claims, handling attestation lifecycle. See `attestation/README.md`.
+- **Testing** — §7000 test mechanics: defining test cases, clean-session execution, PASS / FAIL / UNVERIFIABLE evaluation, regression and drift-detection discipline. See `conformance/agbs-testing/README.md`.
+- **Attestation** — §8800 Attestation Piton (ATP) minting and verification. Declaring conformance claims against a specific AGBS canonical version, verifying those claims, handling attestation lifecycle. See `conformance/agbs-attestation/README.md`.
 
-### Coding
+### Software Development
 
-- **Coding** — SCP markers, FSDC function contracts, TTP addressing under AGBS §6000. For AI-assisted code generation and modification against SCP-authored codebases. See `coding/README.md`.
-- **Code-Critique** — compliance-oriented review of AGBS-compliant commented code. Audits submitted code against its FSDC declarations, SCP structure, dependency justifications, and scope creep. See `code-critique/README.md`.
-- **Git-workflow** — commit discipline (granular, WHAT-and-WHY messages, three-line add/commit/push suggestion, safety rails). Standalone pack; non-AGBS-coupled. See `git-workflow/README.md`.
-- **Software-intake** — tiered requirements intake form for new-project kickoff. Standalone pack. See `software-intake/README.md`.
-- **Project-scaffold** — language-aware file-structure proposal discipline. Standalone pack. See `project-scaffold/README.md`.
-- **Incremental-build** — one-file-at-a-time build cadence with pause-for-review. Standalone pack. See `incremental-build/README.md`.
+- **Coding** — SCP markers, FSDC function contracts, TTP addressing under AGBS §6000. For AI-assisted code generation and modification against SCP-authored codebases. See `software-dev/agbs-coding/README.md`.
+- **Code-Critique** — compliance-oriented review of AGBS-compliant commented code. Audits submitted code against its FSDC declarations, SCP structure, dependency justifications, and scope creep. See `software-dev/agbs-code-critique/README.md`.
+- **Git-workflow** — commit discipline (granular, WHAT-and-WHY messages, three-line add/commit/push suggestion, safety rails). Standalone pack; non-AGBS-coupled. See `software-dev/git-workflow/README.md`.
+- **Software-intake** — tiered requirements intake form for new-project kickoff. Standalone pack. See `software-dev/software-intake/README.md`.
+- **Project-scaffold** — language-aware file-structure proposal discipline. Standalone pack. See `software-dev/project-scaffold/README.md`.
+- **Incremental-build** — one-file-at-a-time build cadence with pause-for-review. Standalone pack. See `software-dev/incremental-build/README.md`.
 
 ### Safety
 
-- **Agentic Action Guard** — hesitation layer for AI agents with tool access, credentials, or write capability. Dry-run discipline, blast-radius declaration, scope-escalation halt, cooldown and two-key patterns. See `agentic-action-guard/README.md`.
+- **Agentic Action Guard** — hesitation layer for AI agents with tool access, credentials, or write capability. Dry-run discipline, blast-radius declaration, scope-escalation halt, cooldown and two-key patterns. See `safety/agbs-agentic-action-guard/README.md`.
 
 ---
 
