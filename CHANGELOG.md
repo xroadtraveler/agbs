@@ -18,7 +18,7 @@ _(nothing yet)_
 
 ### Changed
 
-_(nothing yet)_
+- **RolePack directory reorganization.** The twelve reference RolePacks under `rolepacks/` are now grouped into five family subdirectories: `foundation/`, `persistence/`, `conformance/`, `software-dev/`, and `safety/`. Prior layout was flat, with each pack directly under `rolepacks/`. No pack content changed behaviorally; `Source:` headers, section citations, and version numbers are unaffected. Sibling-path prose inside per-pack READMEs and a handful of spec-file lines were updated to match the new layout (hygiene only, no revision-history notes). Standalone packs (`git-workflow/`, `software-intake/`, `project-scaffold/`, `incremental-build/`) live under `software-dev/` without the `agbs-` prefix; AGBS-coupled packs keep the prefix (`software-dev/agbs-coding/`, `foundation/agbs-kernel/`, etc.) as a differentiator for future auto-version-bump tooling. Canonized pitons containing flat-path references to rolepacks (`agbs.md`, `spec/agbs/AGBS_v1.1.0_Piton__*.md`, `docs/philosophy/mvm-engineering-philosophy-v1.0.0.md`) are unchanged in this pass and will be corrected at the next AGBS re-mint.
 
 ### Deprecated
 

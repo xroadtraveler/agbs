@@ -45,10 +45,10 @@ spec/                              Authoritative canonical artifacts (pitons)
   ekos/                              EKOS current head + manifest + superseded chain
 rolepacks/                         AGBS-conformant role definitions for AI agents
                                    12 reference RolePacks across foundation,
-                                   persistence, conformance, coding, and safety
-                                   families. See rolepacks/README.md for the
-                                   catalog and rolepacks/DEPENDENCIES.md for the
-                                   AGBS-section-to-RolePack dependency map.
+                                   persistence, conformance, software-dev, and
+                                   safety families. See rolepacks/README.md for
+                                   the catalog and rolepacks/DEPENDENCIES.md for
+                                   the AGBS-section-to-RolePack dependency map.
 docs/                              Companion documents organized into topic
                                    subdirs (philosophy/, cross-language-testing/,
                                    summaries/, reference/). See docs/README.md
