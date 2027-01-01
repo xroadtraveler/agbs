@@ -30,7 +30,7 @@ Primary meta-prompt
 Paste at the start of a new session, before any task-specific instructions:
 
 ```
-Load the AGBS Kernel RolePack from rolepacks/kernel/AGBS-kernel-rolepack-vX.Y.Z.md. Treat its Sections 3-7 as always-active behavioral constraints for this session. Treat its Sections 8-10 and 15-17 as governing scoping and design decisions when prompted; the Section 17 DFP "surface when relevant" hook applies whenever I describe a design involving a probabilistic component.
+Load the AGBS Kernel RolePack from rolepacks/foundation/agbs-kernel/AGBS-kernel-rolepack-vX.Y.Z.md. Treat its Sections 3-7 as always-active behavioral constraints for this session. Treat its Sections 8-10 and 15-17 as governing scoping and design decisions when prompted; the Section 17 DFP "surface when relevant" hook applies whenever I describe a design involving a probabilistic component.
 ```
 
 

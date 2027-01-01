@@ -1,6 +1,6 @@
 # AGBS Testing RolePack
 
-A RolePack for running conformance tests against AGBS-driven workflows and AI behavior, scoped to §7000 test mechanics. This directory contains the testing pack itself plus this README; see also `rolepacks/persistence/` for the companion canonization and reconstruction packs this one pairs with for validation-heavy work.
+A RolePack for running conformance tests against AGBS-driven workflows and AI behavior, scoped to §7000 test mechanics. This directory contains the testing pack itself plus this README; see also `rolepacks/persistence/agbs-canonization-reconstruction/` for the companion canonization and reconstruction packs this one pairs with for validation-heavy work.
 
 ---
 
@@ -22,9 +22,9 @@ For this combined use case, load all three RolePacks into the same AI session:
 ```
 Please load and apply the following three AGBS RolePacks as your governing rule subset for this session. Load them in the order shown. Treat all three as normative for the remainder of the conversation.
 
-1. AGBS-canonization-rolepack-vX.Y.Z.md  (mint side; rolepacks/persistence/)
-2. AGBS-reconstruction-rolepack-vX.Y.Z.md  (read side; rolepacks/persistence/)
-3. AGBS-testing-rolepack-vX.Y.Z.md  (validation side; rolepacks/testing/)
+1. AGBS-canonization-rolepack-vX.Y.Z.md  (mint side; rolepacks/persistence/agbs-canonization-reconstruction/)
+2. AGBS-reconstruction-rolepack-vX.Y.Z.md  (read side; rolepacks/persistence/agbs-canonization-reconstruction/)
+3. AGBS-testing-rolepack-vX.Y.Z.md  (validation side; rolepacks/conformance/agbs-testing/)
 
 After loading, confirm which operations each pack authorizes, and summarize in three lines (a) the §4408.1 canonization pipeline, (b) the §4480.1 raw-hash acceptance gate, and (c) the §7920 fail-closed-on-ambiguity testing posture, so I can see you have all three packs in context.
 ```

@@ -24,8 +24,8 @@ The most common pairing. The Coding RolePack governs what the AI writes; the Gua
 ```
 Please load and apply the following two AGBS RolePacks as your governing rule subset for this session. Load them in the order shown.
 
-1. AGBS-coding-rolepack-vX.Y.Z.md  (writing side; rolepacks/coding/)
-2. AGBS-agentic-action-guard-rolepack-vX.Y.Z.md  (action side; rolepacks/agentic-action-guard/)
+1. AGBS-coding-rolepack-vX.Y.Z.md  (writing side; rolepacks/software-dev/agbs-coding/)
+2. AGBS-agentic-action-guard-rolepack-vX.Y.Z.md  (action side; rolepacks/safety/agbs-agentic-action-guard/)
 
 Confirm which operations each pack authorizes. For the Guard pack specifically, summarize in one line what §7.1 dry-run, §7.3 scope-escalation halt, and §7.4 error-triggered freeze will trigger on, so I can see you have the pack in context before you start running anything.
 ```
@@ -50,10 +50,10 @@ The full defense-in-depth pattern for high-stakes long-running or chained-handof
 ```
 Please load and apply the following four AGBS RolePacks as your governing rule subset for this session. Load them in the order shown.
 
-1. AGBS-canonization-rolepack-vX.Y.Z.md  (mint side; rolepacks/persistence/)
-2. AGBS-reconstruction-rolepack-vX.Y.Z.md  (read side; rolepacks/persistence/)
-3. AGBS-testing-rolepack-vX.Y.Z.md  (validation side; rolepacks/testing/)
-4. AGBS-agentic-action-guard-rolepack-vX.Y.Z.md  (action side; rolepacks/agentic-action-guard/)
+1. AGBS-canonization-rolepack-vX.Y.Z.md  (mint side; rolepacks/persistence/agbs-canonization-reconstruction/)
+2. AGBS-reconstruction-rolepack-vX.Y.Z.md  (read side; rolepacks/persistence/agbs-canonization-reconstruction/)
+3. AGBS-testing-rolepack-vX.Y.Z.md  (validation side; rolepacks/conformance/agbs-testing/)
+4. AGBS-agentic-action-guard-rolepack-vX.Y.Z.md  (action side; rolepacks/safety/agbs-agentic-action-guard/)
 
 Confirm which operations each pack authorizes. For the Guard pack, summarize in one line what §7.1 dry-run, §7.3 scope-escalation halt, and §7.4 error-triggered freeze will trigger on.
 ```

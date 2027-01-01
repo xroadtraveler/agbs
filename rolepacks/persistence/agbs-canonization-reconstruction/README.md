@@ -35,7 +35,7 @@ Replace `vX.Y.Z` with the current RolePack version (see each file's title block)
 
 ### Adding Testing for validation at each handoff
 
-If your work involves many chained sessions or cross-AI handoffs, consider loading the Testing RolePack alongside these two. Testing provides the §7310 clean-session discipline, §7320 raw-hash intake gate, and §7700 reconstruction-validation tests that let you catch drift at each handoff, rather than discovering it hours later when the rehydrated state has already diverged. See `rolepacks/testing/README.md` for the Testing pack's own meta-prompt patterns.
+If your work involves many chained sessions or cross-AI handoffs, consider loading the Testing RolePack alongside these two. Testing provides the §7310 clean-session discipline, §7320 raw-hash intake gate, and §7700 reconstruction-validation tests that let you catch drift at each handoff, rather than discovering it hours later when the rehydrated state has already diverged. See `rolepacks/conformance/agbs-testing/README.md` for the Testing pack's own meta-prompt patterns.
 
 ---
 
