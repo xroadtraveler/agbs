@@ -610,7 +610,7 @@ Version bumped back to pre-release (v0.9.x) to reflect non-canonical status per 
 
 ### v1.0.0 — 2026-11-29
 
-v1.0.0 launch alongside AGBS/UKOS/EKOS v1.0.0. Source rebased to AGBS v1.0.0 (2026-11-29_122827-0800, sha256:ff4fb412...; supersedes v0.6.0 B.9 head 2026-11-28_183418-0800). §2300/§2400/§2401 bodies refreshed to match current wording (vocabulary standardization "agents" to "AIs"; §2250 ordering qualifier added to §2300 activation clause; §2401 §2250.6 operationalization pointer). Added §6.2 Constructor and Initializer Scope (§6410.14.5), §7.1 End-of-File Sentinel (§6410.2.1), §11.1 Breakout-Resistant Codeboxes (§6415). Added PUA exclusion (§2850) to ASCII discipline. Compliance self-check expanded to cover the new material. License clause added (Apache 2.0, public reference rolepack for inclusion in the AGBS repo at `rolepacks/coding/`).
+v1.0.0 launch alongside AGBS/UKOS/EKOS v1.0.0. Source rebased to AGBS v1.0.0 (2026-11-29_122827-0800, sha256:ff4fb412...; supersedes v0.6.0 B.9 head 2026-11-28_183418-0800). §2300/§2400/§2401 bodies refreshed to match current wording (vocabulary standardization "agents" to "AIs"; §2250 ordering qualifier added to §2300 activation clause; §2401 §2250.6 operationalization pointer). Added §6.2 Constructor and Initializer Scope (§6410.14.5), §7.1 End-of-File Sentinel (§6410.2.1), §11.1 Breakout-Resistant Codeboxes (§6415). Added PUA exclusion (§2850) to ASCII discipline. Compliance self-check expanded to cover the new material. License clause added (Apache 2.0, public reference rolepack for inclusion in the AGBS repo at `rolepacks/software-dev/agbs-coding/`).
 
 <a id="v0-1-3"></a>
 

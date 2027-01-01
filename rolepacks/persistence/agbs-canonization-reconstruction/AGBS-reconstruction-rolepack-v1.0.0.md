@@ -2,7 +2,7 @@
 
 **Document:** `AGBS-reconstruction-rolepack-v1.0.0.md`
 **Source:** `AGBS_v1.0.0_Piton__2026-12-11_155012-0800.md` §3330, §3350, §4250, §4380, §4390, §4402, §4414, §4480 and supporting sections
-**Purpose:** Minimal subset of AGBS rules required to accept, verify, and rehydrate from a canonical persistence artifact (piton). Load this when the session's task is consuming a piton: verifying it against its paired manifest, rehydrating session state, detecting drift, or reconstructing a stale or incomplete artifact. Companion to the Canonization RolePack; see `rolepacks/persistence/README.md` for the mint/read split.
+**Purpose:** Minimal subset of AGBS rules required to accept, verify, and rehydrate from a canonical persistence artifact (piton). Load this when the session's task is consuming a piton: verifying it against its paired manifest, rehydrating session state, detecting drift, or reconstructing a stale or incomplete artifact. Companion to the Canonization RolePack; see `rolepacks/persistence/agbs-canonization-reconstruction/README.md` for the mint/read split.
 
 ---
 
@@ -42,7 +42,7 @@ This RolePack assumes the Kernel RolePack is either loaded alongside it, or that
 
 ### Common pairing with Canonization
 
-The intended pair pattern: canonize at the end of session A on one AI model (Canonization RolePack), then reconstruct at the start of session B on potentially a different AI model (Reconstruction RolePack). The piton is the portable persistence token. See `rolepacks/persistence/README.md`.
+The intended pair pattern: canonize at the end of session A on one AI model (Canonization RolePack), then reconstruct at the start of session B on potentially a different AI model (Reconstruction RolePack). The piton is the portable persistence token. See `rolepacks/persistence/agbs-canonization-reconstruction/README.md`.
 
 ---
 

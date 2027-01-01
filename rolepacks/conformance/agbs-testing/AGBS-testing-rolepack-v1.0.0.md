@@ -53,7 +53,7 @@ Testing becomes substantially more useful when paired with the mint/read packs f
 - **Testing + Reconstruction** — validate a rehydration is clean against §7710 completeness and §7720 drift-detection tests immediately after intake. Catches drift that silently accumulates across sessions.
 - **Testing + Canonization + Reconstruction** — the full long-session / chained-handoff / cross-AI pattern. Mint at the end of session A, reconstruct at the start of session B, run clean-session tests on the rehydrated state before continuing work. Repeating this gate at every handoff is how you prevent the summary-of-summary drift (§4250.5) that makes hour-50 of a chained conversation diverge from hour-1.
 
-For the full pairing meta-prompt that loads all three packs together, see `rolepacks/persistence/README.md` and (once published) `rolepacks/testing/README.md`.
+For the full pairing meta-prompt that loads all three packs together, see `rolepacks/persistence/agbs-canonization-reconstruction/README.md` and `rolepacks/conformance/agbs-testing/README.md`.
 
 ---
 
