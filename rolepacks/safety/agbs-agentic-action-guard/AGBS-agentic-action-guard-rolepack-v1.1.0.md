@@ -15,7 +15,7 @@
 5. [§2401 — Content-Claim Grounding Rule](#content-claim-grounding-rule)
 6. [General hesitation principles](#general-hesitation-principles)
 7. [Agent-specific rules (MUST and SHOULD)](#agent-specific-rules)
-8. [Design guidance for builders: the DFP posture](#design-guidance-for-builders-the-dfp-posture)
+8. [§1370 — Design guidance for builders: the DFP posture](#design-guidance-for-builders-the-dfp-posture)
 9. [Interaction with AGBS](#interaction-with-agbs)
 10. [Non-goals](#non-goals)
 11. [Common pairings](#common-pairings)
@@ -177,7 +177,7 @@ Before any destructive action against persistent data, the AI SHOULD verify that
 
 <a id="design-guidance-for-builders-the-dfp-posture"></a>
 
-## 8. Design guidance for builders: the DFP posture
+## 8. §1370 — Design guidance for builders: the DFP posture
 
 The rules in Section 7 are guidance to a probabilistic actor (an LLM-based agent). A rule loaded into a probabilistic actor can be ignored, misinterpreted, or silently fail. The AGBS Deterministic Fixturing Principle (§1370 DFP) addresses this by calling for deterministic tooling to SURROUND the probabilistic component, bounding its behavior from the outside. This section translates that principle into design guidance for builders.
 
@@ -342,6 +342,7 @@ v1.0.0 release alongside the AGBS v1.0.0 RolePack suite. §13 "Open questions fo
 ### v0.1.1 — 2026-12-12
 
 Added new Section 8 "Design guidance for builders: the DFP posture" with fixture-per-rule table, design heuristics, and a "Note to AI" subsection for the runtime posture. Renumbered Sections 9-15 downstream of the insertion. Applied Fix 1 from the toe-stepping / scope-overlap pass: §11 Common pairings bullet renamed from "all four persistence packs" to "the full defense-in-depth stack" (accurate per the family taxonomy; Testing is Conformance, not Persistence). Anchor pass: added explicit semantic-name `<a id="..."></a>` anchors before each ToC-listed heading; updated ToC links from numeric form to matching semantic form.
+§8 Design guidance for builders heading now cites §1370 DFP (body already anchored on §1370; heading alignment closes a traceability gap).
 
 <a id="v0-1-0"></a>
 
