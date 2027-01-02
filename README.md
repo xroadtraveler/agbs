@@ -74,7 +74,7 @@ Each protocol's current canonical mint lives at the top of its `spec/<protocol>/
 
 ## Status
 
-AGBS, UKOS, and EKOS are at **v1.0.0 stable**, first released 2026-12-13.
+AGBS is at **v1.1.0 stable** (2026-12-30); UKOS and EKOS remain at **v1.0.0 stable**, first released 2026-12-13.
 
 | Protocol | Version | Canonical mint                              |
 | -------- | ------- | ------------------------------------------- |
