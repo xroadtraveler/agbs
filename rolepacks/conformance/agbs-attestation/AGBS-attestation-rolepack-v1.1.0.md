@@ -13,14 +13,14 @@
 3. [§2300 — Fail-Closed Requirement](#fail-closed-requirement)
 4. [§2400 — Deterministic Interpretation Requirement](#deterministic-interpretation-requirement)
 5. [§2401 — Content-Claim Grounding Rule](#content-claim-grounding-rule)
-6. [What an ATP Is (§8810)](#what-an-atp-is)
-7. [Required ATP Fields (§8820)](#required-atp-fields)
-8. [Partial-Attestation Rules (§8220, §8830)](#partial-attestation-rules)
-9. [Signature and Provenance (§4375, §8840)](#signature-and-provenance)
-10. [Verification Procedure (§8850)](#verification-procedure)
-11. [Attestation Lifecycle (§8860)](#attestation-lifecycle)
-12. [Canonization Hand-Off](#canonization-hand-off)
-13. [ATP Canonical Template (§8880)](#atp-canonical-template)
+6. [§8810 — What an ATP Is](#what-an-atp-is)
+7. [§8820 — Required ATP Fields](#required-atp-fields)
+8. [§8220 / §8830 — Partial-Attestation Rules](#partial-attestation-rules)
+9. [§4375 / §8840 — Signature and Provenance](#signature-and-provenance)
+10. [§8850 — Verification Procedure](#verification-procedure)
+11. [§8860 — Attestation Lifecycle](#attestation-lifecycle)
+12. [§4408.1 / §4106 — Canonization Hand-Off](#canonization-hand-off)
+13. [§8880 — ATP Canonical Template](#atp-canonical-template)
 14. [Compliance Self-Check](#compliance-self-check)
 15. [Revision History](#revision-history)
 
@@ -109,7 +109,7 @@ For attestation specifically: an ATP's `attestation_scope` MUST NOT name section
 
 <a id="what-an-atp-is"></a>
 
-## 6. What an ATP Is (§8810)
+## 6. §8810 — What an ATP Is
 
 An AGBS Attestation Piton (ATP) is a canonical, file-backed artifact declaring an implementation's conformance claims against a specific AGBS canonical version.
 
@@ -129,7 +129,7 @@ ATPs are a distinct piton class, parallel to SSP, ECP, UCP, ADP, and PFP. ATPs a
 
 <a id="required-atp-fields"></a>
 
-## 7. Required ATP Fields (§8820)
+## 7. §8820 — Required ATP Fields
 
 Every ATP MUST declare, in a dedicated attestation block below the §4410.3 title block, all of the following fields:
 
@@ -159,7 +159,7 @@ The attestation block MUST appear below the §4410.3 title block, not inside it.
 
 <a id="partial-attestation-rules"></a>
 
-## 8. Partial-Attestation Rules (§8220, §8830)
+## 8. §8220 / §8830 — Partial-Attestation Rules
 
 An ATP MAY attest to a subset of AGBS rather than the whole protocol (§8220). Partial attestation is the default posture for most real implementations.
 
@@ -194,7 +194,7 @@ The goal is to keep the attestation claim exactly as declared, no narrower and n
 
 <a id="signature-and-provenance"></a>
 
-## 9. Signature and Provenance (§4375, §8840)
+## 9. §4375 / §8840 — Signature and Provenance
 
 An ATP MAY include a cryptographic signature for provenance binding. Signatures are optional per §8840 but strongly recommended for Third-Party-Attested ATPs and for Self-Attested ATPs intended for distribution.
 
@@ -228,7 +228,7 @@ Signatures are provenance, not truth.
 
 <a id="verification-procedure"></a>
 
-## 10. Verification Procedure (§8850)
+## 10. §8850 — Verification Procedure
 
 A verifier consuming an ATP MUST perform the following three steps in order. Failure at any step causes the ATP to be treated as invalid per §2300.
 
@@ -271,7 +271,7 @@ An ATP may pass Step 1 and fail Step 2, meaning the ATP is byte-authentic but re
 
 <a id="attestation-lifecycle"></a>
 
-## 11. Attestation Lifecycle (§8860)
+## 11. §8860 — Attestation Lifecycle
 
 An attestation becomes STALE when any of the following holds:
 
@@ -292,7 +292,7 @@ An attestation becomes STALE when any of the following holds:
 
 <a id="canonization-hand-off"></a>
 
-## 12. Canonization Hand-Off
+## 12. §4408.1 / §4106 — Canonization Hand-Off
 
 ATPs are pitons. Minting one invokes the full canonization pipeline (§4408.1), which is out of scope for this RolePack. The following constraints apply at the boundary:
 
@@ -307,7 +307,7 @@ Load the Canonization RolePack or full AGBS §4000 for the pipeline itself. This
 
 <a id="atp-canonical-template"></a>
 
-## 13. ATP Canonical Template (§8880)
+## 13. §8880 — ATP Canonical Template
 
 The following template is authoritative for the title block. The attestation block below it uses the §8820 field set.
 
@@ -385,6 +385,7 @@ If any check fails after deterministic correction, fail closed per §2300.
 ### v1.1.0 — 2027-01-01
 
 v1.1.0 release tracking AGBS v1.1.0. Source rebased to `AGBS_v1.1.0_Piton__2026-12-30_191752-0800.md` (`sha256:3267f595d861cc60fc893efcdcc278a9efa6bd8c8890d2fe73603929b0e2f63f`). This RolePack cites no sections modified in AGBS v1.1.0; changes were concentrated in §6000 Software Collaboration Protocols, which this pack does not cite. Metadata-only bump; no pack body changes.
+Section-heading style normalized to match Kernel / Canonization / Reconstruction / Testing: all AGBS § anchors moved to leading position (`§XXXX — Title` form) with ToC entries updated in parallel; §12 Canonization Hand-Off gained its `§4408.1 / §4106` anchor in the heading (previously only cited in body).
 
 <a id="v1-0-0"></a>
 
